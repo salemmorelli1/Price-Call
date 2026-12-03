@@ -1,12 +1,12 @@
 {
-  "built_at": "2026-12-02T16:25:38.107311+00:00",
-  "close_checksum": "409228c971270e5b",
-  "close_prices_sha256": "6722d774e5765f2c5f1d3bbbcfd70e530a12c3b456eddf615643f8050b7690c9",
+  "built_at": "2026-12-03T22:11:09.753643+00:00",
+  "close_checksum": "1de93b3a7e94679c",
+  "close_prices_sha256": "66b626c1cb798ba3b12b3adfe8dcc7b091b2a9e01205ce49e3a474bd234cec55",
   "data_quality": {
     "DBC": {
       "first_valid_date": "2006-02-06",
       "max_equal_close_run": 3,
-      "missing_pre_clean": 0.049882096861962634,
+      "missing_pre_clean": 0.04986400725294651,
       "usable_for_model": true,
       "years_history": 20.82
     },
@@ -34,9 +34,9 @@
     "HYG": {
       "first_valid_date": "2007-04-11",
       "max_equal_close_run": 4,
-      "missing_pre_clean": 0.10339198258661346,
+      "missing_pre_clean": 0.10335448776065277,
       "usable_for_model": true,
-      "years_history": 19.64
+      "years_history": 19.65
     },
     "IEF": {
       "first_valid_date": "2005-01-03",
@@ -55,9 +55,9 @@
     "JNK": {
       "first_valid_date": "2007-12-04",
       "max_equal_close_run": 3,
-      "missing_pre_clean": 0.13332124070379103,
+      "missing_pre_clean": 0.13327289211242066,
       "usable_for_model": true,
-      "years_history": 18.99
+      "years_history": 19.0
     },
     "LQD": {
       "first_valid_date": "2005-01-03",
@@ -111,9 +111,9 @@
     "UUP": {
       "first_valid_date": "2007-03-01",
       "max_equal_close_run": 4,
-      "missing_pre_clean": 0.09831307817884999,
+      "missing_pre_clean": 0.09827742520398912,
       "usable_for_model": true,
-      "years_history": 19.75
+      "years_history": 19.76
     },
     "VNQ": {
       "first_valid_date": "2005-01-03",
@@ -125,7 +125,7 @@
     "VOO": {
       "first_valid_date": "2010-09-09",
       "max_equal_close_run": 2,
-      "missing_pre_clean": 0.25956829312534013,
+      "missing_pre_clean": 0.25947416137805984,
       "usable_for_model": true,
       "years_history": 16.23
     },
@@ -139,9 +139,9 @@
     "XLC": {
       "first_valid_date": "2018-06-19",
       "max_equal_close_run": 2,
-      "missing_pre_clean": 0.6145474333393797,
+      "missing_pre_clean": 0.614324569356301,
       "usable_for_model": true,
-      "years_history": 8.45
+      "years_history": 8.46
     },
     "XLE": {
       "first_valid_date": "2005-01-03",
@@ -202,14 +202,14 @@
     "^MOVE": {
       "first_valid_date": "2005-01-03",
       "max_equal_close_run": 3,
-      "missing_pre_clean": 0.01686921821150009,
+      "missing_pre_clean": 0.01686310063463282,
       "usable_for_model": true,
       "years_history": 21.91
     },
     "^SKEW": {
       "first_valid_date": "2005-01-03",
       "max_equal_close_run": 5,
-      "missing_pre_clean": 0.011427534917467803,
+      "missing_pre_clean": 0.011604714415231188,
       "usable_for_model": true,
       "years_history": 21.91
     },
@@ -223,33 +223,33 @@
     "^VIX3M": {
       "first_valid_date": "2006-07-17",
       "max_equal_close_run": 3,
-      "missing_pre_clean": 0.0700163250498821,
+      "missing_pre_clean": 0.0699909338168631,
       "usable_for_model": true,
       "years_history": 20.38
     }
   },
   "date_range": {
-    "end": "2026-12-01",
-    "requested_end": "2026-12-02",
+    "end": "2026-12-03",
+    "requested_end": "2026-12-03",
     "start": "2010-09-09"
   },
-  "features_checksum": "9ce7af523333fa9c",
-  "features_file_sha256": "5d9d3b2dddf7e479700aed2aa977197dead4d73c2d0d716297799106b0f00af3",
+  "features_checksum": "e0291453658ba189",
+  "features_file_sha256": "5aac630db7fb6494d97b5642aa1f75eaebccc5945f8121de5dbd364940453a1a",
   "fred_available_sessions_by_series": {
-    "consumer_sentiment": 4082,
-    "curve_2s10s": 3231,
-    "curve_3m10y": 3231,
-    "dollar_index": 1967,
-    "fed_funds_rate": 4082,
-    "hy_spread": 750,
-    "ig_spread": 750,
-    "recession_flag": 3577,
-    "ted_spread": 3231,
-    "vix_fred": 4029,
-    "wti_oil": 3936,
-    "yield_10y": 4082,
-    "yield_2y": 4082,
-    "yield_30y": 4082
+    "consumer_sentiment": 4084,
+    "curve_2s10s": 3233,
+    "curve_3m10y": 3233,
+    "dollar_index": 1969,
+    "fed_funds_rate": 4084,
+    "hy_spread": 752,
+    "ig_spread": 752,
+    "recession_flag": 3579,
+    "ted_spread": 3233,
+    "vix_fred": 4031,
+    "wti_oil": 3938,
+    "yield_10y": 4084,
+    "yield_2y": 4084,
+    "yield_30y": 4084
   },
   "fred_enabled": true,
   "fred_first_availability_by_series": {
@@ -301,7 +301,7 @@
       },
       {
         "attempts": 1,
-        "end": "2026-12-01",
+        "end": "2026-12-03",
         "rows": 890,
         "start": "2024-09-09",
         "status": "ok"
@@ -339,8 +339,8 @@
       },
       {
         "attempts": 1,
-        "end": "2026-12-01",
-        "rows": 13175,
+        "end": "2026-12-03",
+        "rows": 13178,
         "start": "2024-09-09",
         "status": "ok"
       }
@@ -377,8 +377,8 @@
       },
       {
         "attempts": 1,
-        "end": "2026-12-01",
-        "rows": 11716,
+        "end": "2026-12-03",
+        "rows": 11719,
         "start": "2024-09-09",
         "status": "ok"
       }
@@ -416,7 +416,7 @@
       },
       {
         "attempts": 1,
-        "end": "2026-12-01",
+        "end": "2026-12-03",
         "rows": 7446,
         "start": "2024-09-09",
         "status": "ok"
@@ -453,8 +453,8 @@
       },
       {
         "attempts": 1,
-        "end": "2026-12-01",
-        "rows": 26451,
+        "end": "2026-12-03",
+        "rows": 26453,
         "start": "2024-09-09",
         "status": "ok"
       }
@@ -493,8 +493,8 @@
       },
       {
         "attempts": 1,
-        "end": "2026-12-01",
-        "rows": 793,
+        "end": "2026-12-03",
+        "rows": 794,
         "start": "2024-09-09",
         "status": "ok"
       }
@@ -533,8 +533,8 @@
       },
       {
         "attempts": 1,
-        "end": "2026-12-01",
-        "rows": 794,
+        "end": "2026-12-03",
+        "rows": 795,
         "start": "2024-09-09",
         "status": "ok"
       }
@@ -571,7 +571,7 @@
       },
       {
         "attempts": 1,
-        "end": "2026-12-01",
+        "end": "2026-12-03",
         "rows": 2064,
         "start": "2024-09-09",
         "status": "ok"
@@ -609,7 +609,7 @@
       },
       {
         "attempts": 1,
-        "end": "2026-12-01",
+        "end": "2026-12-03",
         "rows": 9407,
         "start": "2024-09-09",
         "status": "ok"
@@ -646,8 +646,8 @@
       },
       {
         "attempts": 1,
-        "end": "2026-12-01",
-        "rows": 9631,
+        "end": "2026-12-03",
+        "rows": 9632,
         "start": "2024-09-09",
         "status": "ok"
       }
@@ -683,8 +683,8 @@
       },
       {
         "attempts": 1,
-        "end": "2026-12-01",
-        "rows": 11418,
+        "end": "2026-12-03",
+        "rows": 11423,
         "start": "2024-09-09",
         "status": "ok"
       }
@@ -720,8 +720,8 @@
       },
       {
         "attempts": 1,
-        "end": "2026-12-01",
-        "rows": 16935,
+        "end": "2026-12-03",
+        "rows": 16937,
         "start": "2024-09-09",
         "status": "ok"
       }
@@ -757,8 +757,8 @@
       },
       {
         "attempts": 1,
-        "end": "2026-12-01",
-        "rows": 13175,
+        "end": "2026-12-03",
+        "rows": 13177,
         "start": "2024-09-09",
         "status": "ok"
       }
@@ -794,8 +794,8 @@
       },
       {
         "attempts": 1,
-        "end": "2026-12-01",
-        "rows": 12990,
+        "end": "2026-12-03",
+        "rows": 12992,
         "start": "2024-09-09",
         "status": "ok"
       }
@@ -824,56 +824,56 @@
   "historical_point_in_time_policy": "no-revised-values; missing before archive",
   "horizon": 1,
   "last_raw_observation_by_ticker": {
-    "DBC": "2026-12-01",
-    "EEM": "2026-12-01",
-    "EFA": "2026-12-01",
-    "GLD": "2026-12-01",
-    "HYG": "2026-12-01",
-    "IEF": "2026-12-01",
-    "IWM": "2026-12-01",
-    "JNK": "2026-12-01",
-    "LQD": "2026-12-01",
-    "MDY": "2026-12-01",
-    "QQQ": "2026-12-01",
-    "RSP": "2026-12-01",
-    "SHY": "2026-12-01",
-    "SMH": "2026-12-01",
-    "TLT": "2026-12-01",
-    "UUP": "2026-12-01",
-    "VNQ": "2026-12-01",
-    "VOO": "2026-12-01",
-    "XLB": "2026-12-01",
-    "XLC": "2026-12-01",
-    "XLE": "2026-12-01",
-    "XLF": "2026-12-01",
-    "XLI": "2026-12-01",
-    "XLK": "2026-12-01",
-    "XLP": "2026-12-01",
-    "XLU": "2026-12-01",
-    "XLV": "2026-12-01",
-    "XLY": "2026-12-01",
-    "^MOVE": "2026-12-01",
-    "^SKEW": "2026-12-01",
-    "^VIX": "2026-12-01",
-    "^VIX3M": "2026-12-01"
+    "DBC": "2026-12-03",
+    "EEM": "2026-12-03",
+    "EFA": "2026-12-03",
+    "GLD": "2026-12-03",
+    "HYG": "2026-12-03",
+    "IEF": "2026-12-03",
+    "IWM": "2026-12-03",
+    "JNK": "2026-12-03",
+    "LQD": "2026-12-03",
+    "MDY": "2026-12-03",
+    "QQQ": "2026-12-03",
+    "RSP": "2026-12-03",
+    "SHY": "2026-12-03",
+    "SMH": "2026-12-03",
+    "TLT": "2026-12-03",
+    "UUP": "2026-12-03",
+    "VNQ": "2026-12-03",
+    "VOO": "2026-12-03",
+    "XLB": "2026-12-03",
+    "XLC": "2026-12-03",
+    "XLE": "2026-12-03",
+    "XLF": "2026-12-03",
+    "XLI": "2026-12-03",
+    "XLK": "2026-12-03",
+    "XLP": "2026-12-03",
+    "XLU": "2026-12-03",
+    "XLV": "2026-12-03",
+    "XLY": "2026-12-03",
+    "^MOVE": "2026-12-03",
+    "^SKEW": "2026-12-02",
+    "^VIX": "2026-12-03",
+    "^VIX3M": "2026-12-02"
   },
-  "latest_completed_market_session": "2026-12-01",
-  "macro_data_sha256": "5c4e80f0bc3c4b44989532a41deedba2a6ed2ed8117ea510b9b047cbfca1819f",
+  "latest_completed_market_session": "2026-12-03",
+  "macro_data_sha256": "e11cb651bab6120b45249449c294d9ae06f1f859d47b5b54616c14d9359f3132",
   "market_calendar": "XNYS",
-  "market_data_asof": "2026-12-01",
+  "market_data_asof": "2026-12-03",
   "market_data_source_overrides": {
     "^VIX3M": {
-      "download_sha256": "e90b248c73e235e18f6e10f3ea4ec19b55f0c623d0644940aa79343814e57392",
-      "latest_observation": "2026-12-01",
+      "download_sha256": "40f0c5102095d41670964aac22799a079a3a90a42fb22d4bafd02d3ebf534c02",
+      "latest_observation": "2026-12-02",
       "provider": "Cboe Global Markets",
-      "retrieved_at_utc": "2026-12-02T16:25:38.808427+00:00",
-      "rows_applied": 4082,
-      "rows_downloaded": 4327,
+      "retrieved_at_utc": "2026-12-03T22:11:10.416001+00:00",
+      "rows_applied": 4083,
+      "rows_downloaded": 4328,
       "status": "applied",
       "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX3M_History.csv"
     }
   },
-  "market_observation_mask_sha256": "2f6b9bdb6834726277fb1956e87b1a4dad33a74b09d23f36ea449cf013c1abea",
+  "market_observation_mask_sha256": "15a4ed272ff6a0c87bf06cca825e01f78489b026d2a16c6d3e89be7cddddc696",
   "market_values_are_raw_observations": true,
   "n_features": 59,
   "n_macro_series": 14,
@@ -882,7 +882,7 @@
   "point_in_time_adapter": "point_in_time_macro.py",
   "project_root": "/home/runner/work/Price-Call/Price-Call",
   "protocol_version": "causal-integrity-v4",
-  "tail_rate": 0.07669688801764274,
+  "tail_rate": 0.0766593191280921,
   "version": "V2_DAILY_CANONICAL",
   "vix3m_authoritative_fallback_applied": true
 }
