@@ -114,7 +114,7 @@
   "current_cohort_eligible_predictions": 47,
   "current_cohort_predictions": 47,
   "evidence_cohort": "causal-integrity-v4",
-  "generated_at": "2026-12-03T20:39:30.211742+00:00",
+  "generated_at": "2026-12-03T22:05:28.835847+00:00",
   "health_reasons": [
     "Only 47 live observations (60 required)"
   ],

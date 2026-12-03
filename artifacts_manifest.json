@@ -2,7 +2,7 @@
   "files": {
     "artifacts_dashboard/dashboard_snapshot.json": {
       "bytes": 7979,
-      "sha256": "c86e3b1d0437ce5cf6a2cf995daaf41aa01f4d7b5b8882484a1acea71dfd782e"
+      "sha256": "c79a9274e3d996fdf75b572d3346445ecbb014159e3b18ef761711cf0f25877e"
     },
     "artifacts_part0/part0_meta.json": {
       "bytes": 24150,
@@ -49,8 +49,8 @@
       "sha256": "a1ad2d237002d7d8c10c33b95b777b0b057239f43e7d6bae00ad9472112a80ac"
     },
     "artifacts_part3/prediction_log.csv": {
-      "bytes": 108240,
-      "sha256": "eddb2863ab0f2479cc917352583446c2e22110590c4aa1d38d379358ae71b567"
+      "bytes": 108239,
+      "sha256": "9c2ef29fb043a6912521337457be5307df1581c05bca1a49cd2d1f5120bb1b65"
     },
     "artifacts_part3_v1/part3_summary.json": {
       "bytes": 3795,
@@ -94,23 +94,23 @@
     },
     "artifacts_part9/backfill_run_date.txt": {
       "bytes": 11,
-      "sha256": "c6ed505e794c0179b17afe4defe0c577619eaad937e3ab08e0912b0e5906dfed"
+      "sha256": "9a563dddbc8acd287226d94e391e0ef380b004c2cd4e721f1f08192d5c731f85"
     },
     "artifacts_part9/backfill_status.json": {
       "bytes": 295,
-      "sha256": "565e8813176b4a450977b0e265a6977d326bec279bd07fd9393ec60d85d83a14"
+      "sha256": "9eb9fbe5555b8dbc0a626974daf84b0f2a643070fef15d05c179532a4263a925"
     },
     "artifacts_part9/live_attribution_report.json": {
       "bytes": 4854,
-      "sha256": "e9d1b62849ea3f0691fdc13788d2fcd8283d4102601aa5e308bbb179910a327c"
+      "sha256": "8d0b3fcd929f6c531c2b36ad0411e865db08b16fd80eec193390ee6dae61c28d"
     },
     "index.html": {
-      "bytes": 128266,
-      "sha256": "73605eafd45b8b8517c85b80a29cdc5709f84662aa00ba7c78446a452da128ee"
+      "bytes": 128265,
+      "sha256": "aed9571b799f1507a15ff3e595d63fe83879b9ce0d4a99df36ac41e6db7c78f2"
     }
   },
-  "generated_at_utc": "2026-12-03T20:39:53.296110+00:00",
-  "github_run_id": "47198046517",
+  "generated_at_utc": "2026-12-03T22:05:49.079691+00:00",
+  "github_run_id": "47213411882",
   "protocol_version": "causal-integrity-v4",
-  "source_code_sha": "8993697b39ff07e44573d8d9cfa7be6a10979c8a"
+  "source_code_sha": "914f68ecf52ef004175eb76043e41f7e57f0cf69"
 }
