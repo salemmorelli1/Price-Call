@@ -202,3 +202,64 @@ def test_all_post_pipeline_mutations_require_ready_inputs():
     ):
         condition = workflow.split(f"      - name: {step}\n", 1)[1].splitlines()[0]
         assert "steps.pipeline.outputs.ready == 'true'" in condition
+
+
+@pytest.mark.parametrize("clock,session,status", [
+    ("2026-12-03T20:59:59Z", "2026-12-02", "RUN"),
+    ("2026-12-03T21:00:00Z", "2026-12-02", "AWAITING_SETTLEMENT"),
+    ("2026-12-03T21:12:28Z", "2026-12-02", "AWAITING_SETTLEMENT"),  # failed run
+    ("2026-12-03T21:19:59Z", "2026-12-02", "AWAITING_SETTLEMENT"),
+    ("2026-12-03T21:20:00Z", "2026-12-03", "RUN"),
+    ("2026-11-27T18:05:00Z", "2026-11-25", "AWAITING_SETTLEMENT"),  # early close
+    ("2026-11-27T18:20:00Z", "2026-11-27", "RUN"),
+    ("2026-12-05T17:00:00Z", "2026-12-04", "RUN"),  # Friday's target is Monday
+])
+def test_delayed_production_trigger_uses_actual_target_close(tmp_path, clock, session, status):
+    assert readiness.production_session_gate(tmp_path, now=clock) == (session, "", status)
+    assert not list(tmp_path.iterdir())
+
+
+def test_completed_session_retry_requires_verified_incomplete_macro(tmp_path, monkeypatch):
+    marker = tmp_path / "artifacts_part10_bot/pipeline_run_date.txt"
+    marker.parent.mkdir()
+    marker.write_text("2026-12-04")
+    clock = pd.Timestamp("2026-12-05T17:00:00Z")
+    for retry, expected in ((False, "ALREADY_COMPLETE"), (True, "RETRY_INCOMPLETE_MACRO")):
+        def recover(root, day, *, now):
+            assert root == tmp_path and day == "2026-12-04" and now == clock
+            return retry
+        monkeypatch.setattr(readiness, "retry_incomplete_macro_session", recover)
+        assert readiness.production_session_gate(tmp_path, now=clock)[2] == expected
+    assert marker.read_text() == "2026-12-04"
+
+
+def test_completion_marker_cannot_advance_past_computed_inputs(tmp_path):
+    for part, key in (("part0", "market_data_asof"), ("part1", "expected_completed_market_session")):
+        path = tmp_path / f"artifacts_{part}/{part}_meta.json"
+        path.parent.mkdir()
+        path.write_text(json.dumps({key: "2026-12-02"}))
+    assert readiness.verified_production_session(tmp_path, "2026-12-02") == "2026-12-02"
+    with pytest.raises(ValueError, match="differs"):
+        readiness.verified_production_session(tmp_path, "2026-12-03")
+
+
+@pytest.mark.parametrize("clock,flag,status", [
+    ("2026-12-03T21:12:28Z", "false", "AWAITING_SETTLEMENT"),
+    ("2026-12-03T21:20:00Z", "true", "RUN"),
+])
+def test_workflow_exports_only_an_issuable_selected_session(tmp_path, monkeypatch, clock, flag, status):
+    workflow = Path(".github/workflows/tuesday-pipeline.yml").read_text()
+    block = workflow.split('        id: gate\n', 1)[1].split("python - <<'PYEOF'\n", 1)[1]
+    source = "\n".join(line[10:] for line in block.split("          PYEOF", 1)[0].splitlines())
+    select = readiness.production_session_gate
+    monkeypatch.setattr(readiness, "production_session_gate", lambda root: select(root, now=clock))
+    monkeypatch.chdir(tmp_path)
+    for key in ("GITHUB_OUTPUT", "GITHUB_ENV", "GITHUB_STEP_SUMMARY"):
+        monkeypatch.setenv(key, str(tmp_path / key))
+    exec(compile(source, "<workflow session gate>", "exec"), {})
+    assert (tmp_path / "GITHUB_OUTPUT").read_text().splitlines() == [f"run={flag}", f"status={status}"]
+    if flag == "true":
+        assert (tmp_path / "GITHUB_ENV").read_text().splitlines() == ["PRICECALL_RUN_DATE_ET=2026-12-03"]
+    else:
+        assert not (tmp_path / "GITHUB_ENV").exists()
+        assert "No forecast issued" in (tmp_path / "GITHUB_STEP_SUMMARY").read_text()

@@ -148,3 +148,19 @@ def test_pr_pages_validation_cannot_deploy_or_interrupt_production():
     assert "cancel-in-progress: false" in text
     deploy = text.split("  deploy:\n", 1)[1]
     assert "github.event_name != 'pull_request' && github.ref_name == 'main'" in deploy
+
+
+def test_dashboard_uses_locked_class_counts_despite_older_part9_flag(passing_sources, monkeypatch):
+    update(passing_sources, PART9, classification_stats_live={
+        "n_positive": 30, "n_negative": 40, "inference_eligible": True, "auc": .58,
+    })
+    monkeypatch.setattr(sync_dashboard, "evaluate", lambda frame: {
+        "eligible_realized": 70, "locked_realized": 59, "status": "awaiting_locked_outcomes",
+        "n_events": 15, "n_nonevents": 44, "inference_eligible": False,
+    })
+    snapshot = sync_dashboard.build_snapshot(passing_sources)
+    assert snapshot["metrics"]["live_auc"] == .58
+    evidence = snapshot["evidence"]
+    assert not evidence["inference_eligible"]
+    assert (evidence["n_positive"], evidence["n_negative"]) == (15, 44)
+    assert evidence["eligible_realized"] == 59 and not snapshot["final_pass"]

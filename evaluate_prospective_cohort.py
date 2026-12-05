@@ -37,6 +37,7 @@ def evaluate(frame: pd.DataFrame) -> dict[str, object]:
         "auc_p_max": Part2Gen53Config.HISTORICAL_AUC_P_MAX,
         "brier_skill_min": Part2Gen53Config.HISTORICAL_BRIER_SKILL_MIN,
         "required_outcomes": MIN_OUTCOMES,
+        "n_events": 0, "n_nonevents": 0, "inference_eligible": False,
         "independent_validation_ok": False,
         "allocation_approved": False,
     }
@@ -158,14 +159,15 @@ def evaluate(frame: pd.DataFrame) -> dict[str, object]:
         if (~np.isfinite(realized[key].to_numpy(dtype=float)) | realized[key].le(0)).any():
             raise ValueError(f"Locked cohort has invalid {key}")
     locked = realized.loc[realized.index.isin(locked_issued.index)].copy()
-    if len(locked_issued) < MIN_OUTCOMES:
-        return {**result, "status": "awaiting_60_outcomes"}
-    if len(locked) < MIN_OUTCOMES:
-        return {**result, "status": "awaiting_locked_outcomes"}
     log_spread = np.log(locked["px_voo_realized"] / locked[anchor_cols[0]]) - np.log(
         locked["px_ief_realized"] / locked[anchor_cols[1]]
     )
     outcomes = (log_spread < locked["tail_threshold"]).astype(int).to_numpy()
+    result.update(n_events=int(outcomes.sum()), n_nonevents=int(len(outcomes) - outcomes.sum()))
+    if len(locked_issued) < MIN_OUTCOMES:
+        return {**result, "status": "awaiting_60_outcomes"}
+    if len(locked) < MIN_OUTCOMES:
+        return {**result, "status": "awaiting_locked_outcomes"}
     predicted = locked["p_final_cal"].to_numpy(dtype=float)
     baseline = locked["base_rate"].to_numpy(dtype=float)
     auc_test = delong_auc_statistics(outcomes, predicted)
@@ -180,8 +182,7 @@ def evaluate(frame: pd.DataFrame) -> dict[str, object]:
         "locked_first_decision": locked["_decision"].iloc[0].date().isoformat(),
         "locked_last_decision": locked["_decision"].iloc[-1].date().isoformat(),
         "locked_n": MIN_OUTCOMES,
-        "n_events": int(sum(outcomes)),
-        "n_nonevents": int(MIN_OUTCOMES - sum(outcomes)),
+        "inference_eligible": auc_test["inference_eligible"],
         "auc": auc_test["auc"],
         "auc_p_one_sided": auc_test["p_one_sided"],
         "brier_model": model_brier,

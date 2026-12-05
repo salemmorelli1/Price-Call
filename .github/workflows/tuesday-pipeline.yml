@@ -164,18 +164,15 @@ jobs:
           python - <<'PYEOF'
           import os
           from pathlib import Path
-          from market_calendar import latest_completed_xnys_session
-          from production_readiness import retry_incomplete_macro_session
+          from production_readiness import production_session_gate
 
           event = os.environ.get("GITHUB_EVENT_NAME", "")
-          session_date = latest_completed_xnys_session().date().isoformat()
-          marker = Path("artifacts_part10_bot/pipeline_run_date.txt")
-          completed = marker.read_text(encoding="utf-8").strip() if marker.exists() else ""
-          retry_macro = completed == session_date and retry_incomplete_macro_session(Path("."), session_date)
-          should_run = completed != session_date or retry_macro
+          session_date, completed, status = production_session_gate(Path("."))
+          should_run = status in {"RUN", "RETRY_INCOMPLETE_MACRO"}
           reason = f"completed={completed or 'none'} latest_xnys_session={session_date} trigger={event}"
-
-          status = "RETRY_INCOMPLETE_MACRO" if retry_macro else ("RUN" if should_run else "ALREADY_COMPLETE")
+          if should_run:
+              with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
+                  env.write(f"PRICECALL_RUN_DATE_ET={session_date}\n")
           print(f"production_gate_status={status} ({reason})")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
               f.write("run=" + ("true" if should_run else "false") + "\n")
@@ -185,9 +182,11 @@ jobs:
               f.write(f"- Latest completed XNYS session: `{session_date}`\n")
               f.write(f"- Committed completion marker: `{completed or 'none'}`\n")
               f.write(f"- Trigger: `{event}`\n")
-              if retry_macro:
+              if status == "RETRY_INCOMPLETE_MACRO":
                   f.write("- Retrying an ineligible incomplete-macro decision before its target closes.\n")
-              if not should_run:
+              if status == "AWAITING_SETTLEMENT":
+                  f.write("- Target already closed; awaiting the next settled session. No forecast issued.\n")
+              if status == "ALREADY_COMPLETE":
                   f.write("- Pipeline steps skipped: this session was already processed.\n")
           PYEOF
 
@@ -241,9 +240,10 @@ jobs:
           python backfill_realized.py --close-source part0
           python - <<'PYEOF'
           from pathlib import Path
-          from market_calendar import latest_completed_xnys_session
+          import os
+          from production_readiness import verified_production_session
           marker = Path("artifacts_part9/backfill_run_date.txt")
-          marker.write_text(latest_completed_xnys_session().date().isoformat() + "\n", encoding="utf-8")
+          marker.write_text(verified_production_session(Path("."), os.environ["PRICECALL_RUN_DATE_ET"]) + "\n", encoding="utf-8")
           PYEOF
           python artifact_integrity.py --root . --write-backfill-status --status-only
 
@@ -262,10 +262,11 @@ jobs:
         run: |
           python - <<'PYEOF'
           from pathlib import Path
-          from market_calendar import latest_completed_xnys_session
+          import os
+          from production_readiness import verified_production_session
           marker = Path("artifacts_part10_bot/pipeline_run_date.txt")
           marker.parent.mkdir(parents=True, exist_ok=True)
-          marker.write_text(latest_completed_xnys_session().date().isoformat() + "\n", encoding="utf-8")
+          marker.write_text(verified_production_session(Path("."), os.environ["PRICECALL_RUN_DATE_ET"]) + "\n", encoding="utf-8")
           PYEOF
           python artifact_integrity.py --root . --write-pipeline-status --status-only
 
