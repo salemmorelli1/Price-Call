@@ -166,3 +166,26 @@ Current source contains no embedded FRED credential. `point_in_time_macro.py` re
 `FRED_API_KEY` only from the runtime environment, and GitHub Actions supplies it from
 the repository secret. Any credential exposed by earlier history should remain
 revoked; source cleanup does not invalidate a previously disclosed key.
+
+### December 5 audit: issuance window and evidence display
+
+On December 3, [production run 47203945824](https://github.com/salemmorelli1/Price-Call/actions/runs/47203945824)
+selected December 2 at 16:12 Eastern. December 3 had closed at 16:00, but its
+20-minute settlement delay had not elapsed. Part 3 correctly rejected the late
+issuance after training. During this interval the production gate now reports
+`AWAITING_SETTLEMENT`, emits `run=false` and leaves the marker unchanged.
+The next trigger after settlement can select the newly settled session. An open
+target at startup can still expire during a long run: the final Part 3
+issuance check remains authoritative. Production completion markers must match
+the session selected at startup and both Part 0 and Part 1 dates.
+
+The December 4 snapshot had 49 eligible issuances and 48 realized outcomes.
+The Part 9 class-count check exposed inferential statistics before the documented
+60-outcome minimum, and the dashboard used that all-live flag and class counts
+for the locked cohort. Both live probability tracks now withhold significance
+until enough finite rows and both classes qualify. Descriptive scores remain
+available. The dashboard derives the locked class counts and inference flag
+from the first 60 issuances only, using the existing DeLong guard when complete.
+An eligible statistical test does not imply passing thresholds or independent
+review. This change does not regenerate history, authorize trades, or change
+the event, thresholds, probability series, or issuance-selection rule.

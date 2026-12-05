@@ -67,8 +67,8 @@ def test_workflows_retry_pending_targets_and_reconcile_before_prospective_scorin
 
 def test_production_gate_is_idempotent_by_completed_xnys_session():
     text = Path(".github/workflows/tuesday-pipeline.yml").read_text(encoding="utf-8")
-    assert "latest_completed_xnys_session" in text
-    assert "completed != session_date" in text
+    assert "session_date, completed, status = production_session_gate" in text
+    assert "PRICECALL_RUN_DATE_ET={session_date}" in text
     assert 'if event == "workflow_dispatch"' not in text
     assert "|| github.event_name == 'workflow_dispatch'" not in text
     assert "if: steps.gate.outputs.run == 'true'" in text

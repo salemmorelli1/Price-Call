@@ -395,9 +395,9 @@ def build_snapshot(root: Path, *, now: object | None = None) -> dict[str, Any]:
             "minimum": minimum,
             "progress_pct": round(min(n_live / minimum, 1.0) * 100, 1),
             "legacy_realized_excluded": int(part9.get("legacy_realized_rows", 0) or 0),
-            "inference_eligible": bool(live.get("inference_eligible", False)),
-            "n_positive": int(live.get("n_positive", 0) or 0),
-            "n_negative": int(live.get("n_negative", 0) or 0),
+            "inference_eligible": n_live >= minimum and prospective.get("inference_eligible") is True,
+            "n_positive": int(prospective.get("n_events", 0)),
+            "n_negative": int(prospective.get("n_nonevents", 0)),
         },
         "metrics": {
             "backtest_auc": auc,

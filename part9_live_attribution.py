@@ -170,6 +170,7 @@ def t_stat_sign_accuracy(
     base_rate: float | np.ndarray,
     *,
     min_class_n: int = 5,
+    min_total_n: int = 0,
     n_perm: int = 2000,
 ) -> Dict:
     """Describe classification quality and run guarded permutation inference.
@@ -177,7 +178,8 @@ def t_stat_sign_accuracy(
     ``base_rate`` may be a scalar or a per-observation causal forecast.  The
     latter is required for historical scoring because each decision date has a
     different training-window prevalence.  Directional significance is never
-    reported until *both* classes meet ``min_class_n``.
+    reported until both classes meet ``min_class_n`` and the finite sample meets
+    ``min_total_n``. Live callers pass the 60-outcome floor; backtests are separate.
     """
     y = np.asarray(y_true, dtype=float)
     p = np.asarray(p_pred, dtype=float)
@@ -193,7 +195,10 @@ def t_stat_sign_accuracy(
     actual_event = y >= 0.5
     n_positive = int(actual_event.sum())
     n_negative = int(n - n_positive)
-    inference_eligible = bool(n_positive >= min_class_n and n_negative >= min_class_n)
+    class_support = n_positive >= min_class_n and n_negative >= min_class_n
+    inference_eligible = bool(class_support and n >= min_total_n)
+    inference_status = ("insufficient_class_counts" if not class_support else
+                        "insufficient_total_count" if n < min_total_n else "eligible")
 
     _null = {"n": n, "accuracy": np.nan, "balanced_accuracy": np.nan,
              "matthews_corrcoef": np.nan,
@@ -206,7 +211,7 @@ def t_stat_sign_accuracy(
              "n_positive": n_positive, "n_negative": n_negative,
              "minimum_class_count": int(min_class_n),
              "inference_eligible": inference_eligible,
-             "inference_status": "eligible" if inference_eligible else "insufficient_class_counts",
+             "inference_status": inference_status,
              "better_than_null_acc_5pct": False, "better_than_null_acc_1pct": False,
              "worse_than_null_acc_5pct": False, "worse_than_null_acc_1pct": False,
              "better_than_null_auc_5pct": False, "better_than_null_auc_1pct": False,
@@ -237,7 +242,7 @@ def t_stat_sign_accuracy(
     rng = np.random.default_rng(42)
     perm_scores = np.empty(n_perm, dtype=float)
     perm_auc = np.empty(n_perm, dtype=float)
-    if n_positive and n_negative:
+    if inference_eligible:
         for i in range(n_perm):
             y_perm = rng.permutation(actual_event)
             perm_scores[i] = balanced_accuracy_score(y_perm, pred_event)
@@ -245,8 +250,8 @@ def t_stat_sign_accuracy(
     else:
         perm_scores.fill(np.nan)
         perm_auc.fill(np.nan)
-    perm_mean = float(np.mean(perm_scores)) if np.isfinite(balanced_accuracy) else np.nan
-    perm_std = float(np.std(perm_scores, ddof=1)) if np.isfinite(balanced_accuracy) else np.nan
+    perm_mean = float(np.mean(perm_scores)) if inference_eligible else np.nan
+    perm_std = float(np.std(perm_scores, ddof=1)) if inference_eligible else np.nan
     t = (
         float((balanced_accuracy - perm_mean) / perm_std)
         if inference_eligible and np.isfinite(perm_std) and perm_std > 1e-12 else np.nan
@@ -301,7 +306,7 @@ def t_stat_sign_accuracy(
         "balanced_accuracy": balanced_accuracy,
         "matthews_corrcoef": mcc,
         "accuracy_null": "class-balanced label permutation",
-        "permutation_count": n_perm,
+        "permutation_count": n_perm if inference_eligible else 0,
         "t_stat_accuracy": t,
         "p_value_accuracy": p_acc_better,
         "p_value_accuracy_better": p_acc_better,
@@ -317,7 +322,7 @@ def t_stat_sign_accuracy(
         "n_negative": n_negative,
         "minimum_class_count": int(min_class_n),
         "inference_eligible": inference_eligible,
-        "inference_status": "eligible" if inference_eligible else "insufficient_class_counts",
+        "inference_status": inference_status,
         "better_than_null_acc_5pct": better_acc_5,
         "better_than_null_acc_1pct": better_acc_1,
         "worse_than_null_acc_5pct": worse_acc_5,
@@ -840,7 +845,7 @@ def generate_live_report(cfg: Part9Config) -> Dict:
         y_live = (log_spread_real < thr_series.values).astype(float)
         m = np.isfinite(pred_p) & np.isfinite(y_live) & np.isfinite(br_values)
         if m.sum() >= 2:
-            live_stats = t_stat_sign_accuracy(y_live[m], pred_p[m], br_values[m])
+            live_stats = t_stat_sign_accuracy(y_live[m], pred_p[m], br_values[m], min_total_n=cfg.min_live_n)
             # Report the median threshold across live rows for transparency
             live_stats["tail_threshold"] = float(np.median(thr_series.values))
             live_stats["base_rate"] = base_rate
@@ -894,7 +899,7 @@ def generate_live_report(cfg: Part9Config) -> Dict:
             if _using_recal:
                 m_raw = np.isfinite(pred_p_raw) & np.isfinite(y_live)
                 if m_raw.sum() >= 2:
-                    base_stats = t_stat_sign_accuracy(y_live[m_raw], pred_p_raw[m_raw], br_values[m_raw])
+                    base_stats = t_stat_sign_accuracy(y_live[m_raw], pred_p_raw[m_raw], br_values[m_raw], min_total_n=cfg.min_live_n)
                     base_stats["tail_threshold"] = float(np.median(thr_series.values))
                     base_stats["base_rate"] = base_rate
                     base_stats["probability_source"] = "p_final_cal"

@@ -155,3 +155,35 @@ def test_prospective_holdout_rejects_broken_evidence(change):
         rows = pd.concat([rows, rows], ignore_index=True)
     with pytest.raises(ValueError):
         evaluate(rows)
+
+
+def test_live_inference_requires_finite_sample_floor_and_class_support():
+    from part9_live_attribution import t_stat_sign_accuracy
+
+    rows = _paper_rows(60)
+    y = (np.arange(60) % 5 == 0).astype(float)
+    p = rows["p_final_cal"].to_numpy().copy()
+    p[0] = np.nan
+    early = t_stat_sign_accuracy(y, p, .2, min_total_n=60, n_perm=20)
+    assert early["n"] == 59 and early["inference_status"] == "insufficient_total_count"
+    assert not early["inference_eligible"] and early["permutation_count"] == 0
+    assert np.isfinite(early["auc"]) and np.isfinite(early["brier"])
+    for key in ("p_value_auc_better", "p_value_accuracy", "t_stat_accuracy", "t_stat_auc"):
+        assert np.isnan(early[key])
+    p[0] = .5
+    ready = t_stat_sign_accuracy(y, p, .2, min_total_n=60, n_perm=20)
+    assert ready["inference_eligible"] and ready["permutation_count"] == 20
+    sparse = t_stat_sign_accuracy(np.arange(60) < 4, p, .2, min_total_n=60, n_perm=20)
+    assert not sparse["inference_eligible"] and sparse["permutation_count"] == 0
+
+
+def test_locked_class_counts_and_inference_do_not_borrow_the_61st_row():
+    rows = _paper_rows(61)
+    rows.loc[0, ["px_voo_realized", "px_ief_realized"]] = np.nan
+    pending = evaluate(rows)
+    assert pending["eligible_realized"] == 60 and pending["locked_realized"] == 59
+    assert pending["n_events"] == 11 and pending["n_nonevents"] == 48
+    assert not pending["inference_eligible"]
+    ready = evaluate(_paper_rows(61))
+    assert ready["n_events"] == 12 and ready["n_nonevents"] == 48
+    assert ready["inference_eligible"] and not ready["allocation_approved"]
