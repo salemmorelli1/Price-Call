@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-05T03:02:07.388847+00:00",
+  "built_at": "2026-12-08T07:06:36.555071+00:00",
   "causal_refit_count": 62,
   "causal_refit_frequency": 63,
   "causal_train_window_rows": 1260,
@@ -20,47 +20,47 @@
   "n_regimes": 4,
   "protocol_version": "causal-integrity-v4",
   "regime_distribution": {
-    "calm": 0.29914320685434515,
-    "crisis": 0.20563035495716034,
-    "high_vol": 0.21542227662178703,
-    "risk_on": 0.21297429620563035,
-    "unknown": 0.06682986536107711
+    "calm": 0.297846304454234,
+    "crisis": 0.20582476749877632,
+    "high_vol": 0.21023005384238863,
+    "risk_on": 0.219285364659814,
+    "unknown": 0.06681350954478708
   },
   "regime_history_contract": "each label trained strictly before its timestamp",
   "regime_map": {
-    "0": "high_vol",
+    "0": "crisis",
     "1": "calm",
-    "2": "crisis",
+    "2": "high_vol",
     "3": "risk_on"
   },
   "regime_probability_contract": "final-row posterior from observations available through each timestamp",
   "source_part0_dir": "/home/runner/work/Price-Call/Price-Call/artifacts_part0",
   "transition_matrix": [
     [
-      0.96477349,
-      0.01749866,
-      0.01772785,
+      0.97912764,
+      0.01043644,
+      0.01043592,
       0.0
     ],
     [
-      0.00833399,
-      0.95026337,
-      0.04140264,
+      0.0,
+      0.96377928,
+      0.03622072,
       0.0
     ],
     [
-      0.02007758,
-      0.02865517,
-      0.94326272,
-      0.00800452
+      0.01076871,
+      0.03179776,
+      0.95743353,
+      0.0
     ],
     [
       0.0,
-      0.03703861,
       0.0,
-      0.96296139
+      0.00991772,
+      0.99008228
     ]
   ],
-  "unknown_rate": 0.06683,
+  "unknown_rate": 0.066814,
   "version": "V2_DAILY_CANONICAL"
 }
