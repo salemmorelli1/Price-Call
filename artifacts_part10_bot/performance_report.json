@@ -1,16 +1,16 @@
 {
-  "as_of_date": "2026-12-08",
-  "decision_date": "2026-12-07",
+  "as_of_date": "2026-12-09",
+  "decision_date": "2026-12-08",
   "error": "No trades recorded yet",
   "execution_lineage_verified": true,
   "pipeline_run_attempt": "1",
-  "pipeline_run_date": "2026-12-07",
-  "pipeline_run_id": "48005998181",
-  "price_session": "2026-12-07",
+  "pipeline_run_date": "2026-12-08",
+  "pipeline_run_id": "48233047734",
+  "price_session": "2026-12-08",
   "price_source": "artifacts_part0/close_prices.parquet",
   "protocol_version": "causal-integrity-v4",
   "sharpe_ratio": null,
   "sharpe_status": "withheld_no_daily_paper_nav",
-  "source_code_sha": "f4f08f954717bac8ab2d21a1dae297c5fe516c6b",
+  "source_code_sha": "02bc3dced430da4e29d275b4c0fe76d5c5c8bd8f",
   "valuation_basis": "post_trade_paper_marks_only"
 }
