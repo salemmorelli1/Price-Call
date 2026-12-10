@@ -168,10 +168,12 @@ def build_snapshot(root: Path, *, now: object | None = None) -> dict[str, Any]:
     decision_date = (
         part7.get("Date") or part7.get("decision_date") or part2.get("decision_date")
     )
-    auc = _number(backtest.get("auc", delong.get("auc")))
+    # The frozen Part 2 gate scores p_final_g5. Part 9 separately monitors p_final_cal.
+    auc = _number((part2.get("classification_final_used") or {}).get("auc"))
+    test_auc = _number(delong.get("auc"))
     auc_p = _number(delong.get("p_one_sided"))
     brier_skill = _number(
-        part2.get("historical_brier_skill_causal", backtest.get("brier_skill_score"))
+        part2.get("historical_brier_skill_causal")
     )
     # Artifacts report the frozen policy; they cannot redefine its thresholds.
     auc_p_max = float(Part2Gen53Config.HISTORICAL_AUC_P_MAX)
@@ -182,7 +184,9 @@ def build_snapshot(root: Path, *, now: object | None = None) -> dict[str, Any]:
     }
     required_thresholds = {"auc_p_max": auc_p_max, "brier_skill_min": brier_skill_min}
     thresholds_ok = recorded_thresholds == required_thresholds
-    auc_ok = auc is not None and 0.50 < auc <= 1
+    # Part 2 serializes the uncertainty estimate's AUC to six decimals.
+    auc_ok = (auc is not None and 0.50 < auc <= 1 and test_auc is not None
+              and round(auc, 6) == test_auc)
     auc_p_ok = auc_p is not None and 0 <= auc_p <= auc_p_max
     brier_skill_ok = brier_skill is not None and brier_skill_min <= brier_skill <= 1
     macro_point_in_time_ok = _true(part2.get("macro_point_in_time_ok", False))

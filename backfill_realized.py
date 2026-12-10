@@ -541,19 +541,17 @@ def main(close_source: str = "yahoo") -> int:
         px_voo_t = _safe_float(row.get("px_voo_t", np.nan))
         px_ief_t = _safe_float(row.get("px_ief_t", np.nan))
 
-        if np.isfinite(px_voo_call):
-            voo_err = px_voo_realized - px_voo_call
-            df.at[idx, "voo_err"] = voo_err
-            df.at[idx, "voo_abs_err"] = abs(voo_err)
-            if px_voo_call != 0:
-                df.at[idx, "voo_ape"] = abs(voo_err) / abs(px_voo_call)
-
-        if np.isfinite(px_ief_call):
-            ief_err = px_ief_realized - px_ief_call
-            df.at[idx, "ief_err"] = ief_err
-            df.at[idx, "ief_abs_err"] = abs(ief_err)
-            if px_ief_call != 0:
-                df.at[idx, "ief_ape"] = abs(ief_err) / abs(px_ief_call)
+        # Score each forecast in its issued price scale. Keep the frozen
+        # provider closes above intact for same-vintage return calculations.
+        for ticker, actual, call, issued, anchor in (
+            ("voo", px_voo_realized, px_voo_call, px_voo_t, outcome_anchor[0] if outcome_anchor else None),
+            ("ief", px_ief_realized, px_ief_call, px_ief_t, outcome_anchor[1] if outcome_anchor else None),
+        ):
+            comparable = actual if anchor is None else actual * (issued / anchor)
+            error = comparable - call
+            df.at[idx, f"{ticker}_err"] = error
+            df.at[idx, f"{ticker}_abs_err"] = abs(error)
+            df.at[idx, f"{ticker}_ape"] = abs(error / comparable) if comparable > 0 else np.nan
 
         real_spread = _log_return_spread(
             px_voo_realized, px_ief_realized,

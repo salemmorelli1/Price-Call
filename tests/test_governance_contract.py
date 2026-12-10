@@ -33,6 +33,7 @@ def passing_sources(tmp_path, monkeypatch):
            historical_evidence_ok=True, independent_validation_ok=True,
            macro_point_in_time_ok=True, part1_data_freshness_ok=True,
            historical_auc_p_max=0.10, historical_brier_skill_min=0.005,
+           classification_final_used={"auc": 0.60},
            historical_brier_skill_causal=0.02, delong_overall_auc={"auc": 0.60, "p_one_sided": 0.04})
     update(tmp_path, PART3, final_pass=True, publish_mode="NORMAL", deployment_mode="NORMAL")
     update(tmp_path, PART9, classification_stats_backtest={"auc": 0.60})
@@ -164,3 +165,13 @@ def test_dashboard_uses_locked_class_counts_despite_older_part9_flag(passing_sou
     assert not evidence["inference_eligible"]
     assert (evidence["n_positive"], evidence["n_negative"]) == (15, 44)
     assert evidence["eligible_realized"] == 59 and not snapshot["final_pass"]
+
+@pytest.mark.parametrize("overrides", [
+    {"classification_final_used": {"auc": 0.49}},
+    {"delong_overall_auc": {"auc": 0.55, "p_one_sided": 0.04}},
+    {"historical_brier_skill_causal": None},
+])
+def test_attribution_metrics_cannot_substitute_for_core_gate_evidence(passing_sources, overrides):
+    update(passing_sources, PART9, classification_stats_backtest={"auc": 0.60, "brier_skill_score": 0.02})
+    update(passing_sources, PART2, **overrides)
+    assert sync_dashboard.build_snapshot(passing_sources)["final_pass"] is False

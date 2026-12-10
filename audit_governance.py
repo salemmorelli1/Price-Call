@@ -30,7 +30,7 @@ def audit(root: Path, *, as_of: str | None = None) -> dict[str, object]:
     realized = tape.loc[pd.to_numeric(tape["y_avail"], errors="coerce").eq(1)]
     reference_auc = delong_auc_statistics(
         realized["y_rel_tail_voo_vs_ief"].to_numpy(dtype=float),
-        realized["p_final_cal"].to_numpy(dtype=float),
+        realized["p_final_g5"].to_numpy(dtype=float),
     )
     return json_safe({
         "integrity_status": "PASS",
@@ -62,6 +62,7 @@ def audit(root: Path, *, as_of: str | None = None) -> dict[str, object]:
             "brier_skill_causal": snapshot["metrics"]["backtest_brier_skill"],
             "auc_p_max": snapshot["operator_validation"]["auc_p_value_max"],
             "brier_skill_min": snapshot["operator_validation"]["brier_skill_min"],
+            "probability_source": "p_final_g5",
             "reference_auc_uncertainty": reference_auc,
             "forecast_generator_changed": False,
             "reference_use": "read-only review; does not replace frozen forecasting or allocation logic",
