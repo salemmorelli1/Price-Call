@@ -185,4 +185,28 @@ def test_production_reconciles_due_outcome_before_publishing_cohort(tmp_path, mo
     assert realized.px_ief_realized == 89.53
     assert realized.px_voo_outcome_anchor == 708.96698
     assert realized.px_ief_outcome_anchor == 90.0
+    comparable_voo = 703.61 * (710.79 / 708.96698)
+    for ticker, actual, call in (("voo", comparable_voo, 704.0), ("ief", 89.53, 89.5)):
+        assert getattr(realized, f"{ticker}_err") == pytest.approx(actual - call)
+        assert getattr(realized, f"{ticker}_abs_err") == pytest.approx(abs(actual - call))
+        assert getattr(realized, f"{ticker}_ape") == pytest.approx(abs(actual - call) / actual)
     assert json.loads(summary.read_text())["live_realized_dates"] == 2
+
+
+
+def test_report_scores_each_decision_on_its_own_price_scale():
+    from report.reproduce_report_figures import score_prices
+
+    frame = pd.DataFrame({
+        "px_voo_t": [100.0, 80.0], "px_ief_t": [50.0, 60.0],
+        "px_voo_realized": [54.0, 81.0], "px_ief_realized": [26.0, 61.0],
+        "px_voo_call_1d": [107.0, 79.0], "px_ief_call_1d": [51.0, 62.0],
+        "px_voo_outcome_anchor": [50.0, np.nan], "px_ief_outcome_anchor": [25.0, np.nan],
+    })
+    for rows in (frame, frame.iloc[::-1]):
+        result, metrics = score_prices(rows)
+        assert result.loc[0, "voo_comparable"] == 108.0
+        assert metrics["VOO"]["mae"] == 1.5
+        assert metrics["IEF"]["mae"] == 1.0
+        assert metrics["direction_hit_rate"] == 0.5
+        assert metrics["realized_without_outcome_anchors"] == 1
