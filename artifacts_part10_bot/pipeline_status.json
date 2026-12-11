@@ -1,12 +1,12 @@
 {
-  "completed_at_utc": "2026-12-10T09:34:53.574914+00:00",
-  "expected_completed_market_session": "2026-12-09",
+  "completed_at_utc": "2026-12-11T00:39:05.098891+00:00",
+  "expected_completed_market_session": "2026-12-10",
   "github_run_attempt": "1",
-  "github_run_id": "48510231295",
-  "market_data_asof": "2026-12-09",
-  "pipeline_run_date": "2026-12-09",
+  "github_run_id": "48680145398",
+  "market_data_asof": "2026-12-10",
+  "pipeline_run_date": "2026-12-10",
   "protocol_version": "causal-integrity-v4",
   "result": "verified",
-  "source_code_sha": "8e234a57d1bf4b04600cc60423a4a0a09a647f47",
+  "source_code_sha": "f0da553a43102aeef56ca62d3d6ff0cf15bf3e4a",
   "workflow_completed_et_date": "2026-12-10"
 }
