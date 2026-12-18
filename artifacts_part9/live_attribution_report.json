@@ -2,8 +2,8 @@
   "annual_tc_drag_bps": null,
   "backtest_baseline_contract": "per-row causal training-window prevalence",
   "calibration_live": {
-    "brier": 0.24337958703630438,
-    "ece": 0.13896954047481486
+    "brier": 0.23981565331492083,
+    "ece": 0.1330123985496728
   },
   "classification_stats_backtest": {
     "accuracy": 0.48770726129216696,
@@ -38,28 +38,28 @@
     "worse_than_null_auc_5pct": false
   },
   "classification_stats_live": {
-    "accuracy": 0.35714285714285715,
+    "accuracy": 0.3508771929824561,
     "accuracy_null": "class-balanced label permutation",
     "annual_tc_drag_bps": null,
-    "auc": 0.5320056899004267,
-    "balanced_accuracy": 0.4751066856330014,
+    "auc": 0.5332409972299169,
+    "balanced_accuracy": 0.47368421052631576,
     "base_rate": 0.1994047619047619,
     "better_than_null_acc_1pct": false,
     "better_than_null_acc_5pct": false,
     "better_than_null_auc_1pct": false,
     "better_than_null_auc_5pct": false,
-    "brier": 0.24337958703630438,
-    "brier_null": 0.24491351290019978,
-    "brier_skill_score": 0.0062631332387697025,
+    "brier": 0.23981565331492083,
+    "brier_null": 0.24131436809616635,
+    "brier_skill_score": 0.006210632597008159,
     "estimated_annual_edge_bps": -0.3125666009886007,
     "estimated_annual_edge_source": "part2_active_ret_net_mean",
     "inference_eligible": false,
     "inference_status": "insufficient_total_count",
-    "matthews_corrcoef": -0.07127600043607228,
-    "mean_active_return": -8.88092134510616e-06,
+    "matthews_corrcoef": -0.07559289460184544,
+    "mean_active_return": -0.00030985812804358847,
     "minimum_class_count": 5,
-    "n": 56,
-    "n_negative": 37,
+    "n": 57,
+    "n_negative": 38,
     "n_positive": 19,
     "p_value_accuracy": null,
     "p_value_accuracy_better": null,
@@ -77,24 +77,24 @@
     "worse_than_null_auc_5pct": false
   },
   "classification_stats_live_base_model": {
-    "accuracy": 0.30357142857142855,
+    "accuracy": 0.3157894736842105,
     "accuracy_null": "class-balanced label permutation",
-    "auc": 0.5064011379800853,
-    "balanced_accuracy": 0.3705547652916074,
+    "auc": 0.5138504155124655,
+    "balanced_accuracy": 0.3815789473684211,
     "base_rate": 0.1994047619047619,
     "better_than_null_acc_1pct": false,
     "better_than_null_acc_5pct": false,
     "better_than_null_auc_1pct": false,
     "better_than_null_auc_5pct": false,
-    "brier": 0.24416727091363413,
-    "brier_null": 0.24491351290019978,
-    "brier_skill_score": 0.003046961669955106,
+    "brier": 0.24053627941301714,
+    "brier_null": 0.24131436809616635,
+    "brier_skill_score": 0.0032243781792417048,
     "inference_eligible": false,
     "inference_status": "insufficient_total_count",
-    "matthews_corrcoef": -0.2830773116010724,
+    "matthews_corrcoef": -0.253546276418555,
     "minimum_class_count": 5,
-    "n": 56,
-    "n_negative": 37,
+    "n": 57,
+    "n_negative": 38,
     "n_positive": 19,
     "p_value_accuracy": null,
     "p_value_accuracy_better": null,
@@ -114,44 +114,19 @@
   "current_cohort_eligible_predictions": 57,
   "current_cohort_predictions": 57,
   "evidence_cohort": "causal-integrity-v4",
-  "feature_drift": {
-    "most_drifted": [
-      {
-        "feature": "alpha_credit_spread",
-        "ks_pval": 5.362799171065904e-85,
-        "ks_stat": 0.9619619619619619,
-        "mean_shift": 0.27458352031685807
-      },
-      {
-        "feature": "alpha_breadth",
-        "ks_pval": 2.8007767627891974e-60,
-        "ks_stat": 0.8948948948948949,
-        "mean_shift": -0.20653700389083895
-      },
-      {
-        "feature": "alpha_tech_relative",
-        "ks_pval": 3.33962105926579e-55,
-        "ks_stat": 0.8721221221221221,
-        "mean_shift": 0.3053520532087198
-      }
-    ],
-    "n_drifted_5pct": 12,
-    "n_features_tested": 14,
-    "n_severely_drifted_1pct": 9
-  },
-  "generated_at": "2026-12-18T00:18:52.070642+00:00",
+  "generated_at": "2026-12-18T23:49:18.365383+00:00",
   "health_reasons": [
-    "Only 56 live observations (60 required)"
+    "Only 57 live observations (60 required)"
   ],
   "health_status": "IMMATURE",
   "legacy_predictions": 40,
   "legacy_realized_rows": 40,
-  "n_live_realized": 56,
+  "n_live_realized": 57,
   "protocol_version": "causal-integrity-v4",
   "schema_mode_col": "deployment_mode",
   "status": "IMMATURE",
   "total_predictions": 97,
   "total_predictions_all_cohorts": 97,
-  "voo_mae_live": 6.667935024062773,
-  "voo_rmse_live": 9.656354344683088
+  "voo_mae_live": 6.722204641622479,
+  "voo_rmse_live": 9.658205381167388
 }
