@@ -1,9 +1,9 @@
 {
   "backfill_run_date": "2026-12-18",
-  "completed_at_utc": "2026-12-18T23:49:25.885753+00:00",
+  "completed_at_utc": "2026-12-19T00:20:22.772774+00:00",
   "github_run_attempt": "1",
-  "github_run_id": "50413138018",
+  "github_run_id": "50413818306",
   "protocol_version": "causal-integrity-v4",
   "result": "verified",
-  "source_code_sha": "0b6653950c19002d36663c408b3c31167c6fa184"
+  "source_code_sha": "a68001828041b30549d467acef98894b41a8079b"
 }
