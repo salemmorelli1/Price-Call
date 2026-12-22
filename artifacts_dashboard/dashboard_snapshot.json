@@ -3,23 +3,23 @@
   "alpha_state": "FLAT_VETOED",
   "bot_mode": "DRY_RUN",
   "data_freshness_ok": true,
-  "decision_date": "2026-12-18T00:00:00",
+  "decision_date": "2026-12-21T00:00:00",
   "deployment_mode": "DEFENSE_ONLY",
   "evidence": {
     "cohort": "causal-integrity-v4",
-    "eligible_realized": 57,
+    "eligible_realized": 58,
     "inference_eligible": false,
     "legacy_realized_excluded": 40,
     "minimum": 60,
-    "n_negative": 38,
+    "n_negative": 39,
     "n_positive": 19,
-    "progress_pct": 95.0,
+    "progress_pct": 96.7,
     "selection": "first_60_eligible_issuances",
-    "total_current_realized": 57
+    "total_current_realized": 58
   },
   "execution_lineage_ok": true,
   "final_pass": false,
-  "freshness_expires_at_utc": "2026-12-21T21:20:00+00:00",
+  "freshness_expires_at_utc": "2026-12-22T21:20:00+00:00",
   "gate_checks": [
     {
       "id": "protocol_thresholds",
@@ -59,7 +59,7 @@
     },
     {
       "id": "historical_auc",
-      "observed": 0.5065933207708128,
+      "observed": 0.5156745269426568,
       "passed": true,
       "required": {
         "at_most": 1.0,
@@ -68,7 +68,7 @@
     },
     {
       "id": "historical_auc_p",
-      "observed": 0.350628,
+      "observed": 0.180328,
       "passed": false,
       "required": {
         "at_least": 0.0,
@@ -77,7 +77,7 @@
     },
     {
       "id": "historical_brier_skill",
-      "observed": -0.0032626545670086937,
+      "observed": 0.002452361787320334,
       "passed": false,
       "required": {
         "at_least": 0.005,
@@ -100,17 +100,17 @@
       "id": "publication_freshness",
       "observed": {
         "component_dates": {
-          "decision": "2026-12-18",
-          "execution": "2026-12-18",
-          "market_data": "2026-12-18",
-          "model_data": "2026-12-18",
-          "pipeline": "2026-12-18"
+          "decision": "2026-12-21",
+          "execution": "2026-12-21",
+          "market_data": "2026-12-21",
+          "model_data": "2026-12-21",
+          "pipeline": "2026-12-21"
         },
         "execution_lineage_ok": true
       },
       "passed": true,
       "required": {
-        "every_component_session": "2026-12-18",
+        "every_component_session": "2026-12-21",
         "execution_lineage_ok": true
       }
     },
@@ -135,7 +135,7 @@
     {
       "id": "prospective_holdout",
       "observed": {
-        "locked_realized": 57,
+        "locked_realized": 58,
         "status": "awaiting_60_outcomes"
       },
       "passed": false,
@@ -151,32 +151,32 @@
   "latest_signal": {
     "action_reason": "Part 8 does not authorize paper action (NO_ACTION_STALE_OR_UNCLEARED); Only 57 live realized obs (need 60)",
     "base_rate": 0.199405,
-    "edge": 0.006775,
-    "p_tail": 0.19263,
-    "raw_validation_auc": 0.5405,
-    "signal_count": 113,
+    "edge": 0.002399,
+    "p_tail": 0.197006,
+    "raw_validation_auc": 0.5,
+    "signal_count": 114,
     "target_voo": 0.6
   },
   "lineage": {
-    "backfill_run_date": "2026-12-18",
-    "backfill_run_id": "50413818306",
-    "backfill_source_code_sha": "a68001828041b30549d467acef98894b41a8079b",
-    "execution_decision_date": "2026-12-18",
+    "backfill_run_date": "2026-12-21",
+    "backfill_run_id": "50953459003",
+    "backfill_source_code_sha": "ee3d56b13f050deceebb97a5b81812f976fef83c",
+    "execution_decision_date": "2026-12-21",
     "execution_lineage_failures": [],
     "execution_lineage_ok": true,
-    "execution_pipeline_run_date": "2026-12-18",
-    "execution_pipeline_run_id": "50413818306",
-    "execution_source_code_sha": "a68001828041b30549d467acef98894b41a8079b",
-    "expected_completed_market_session": "2026-12-18",
-    "latest_prediction_target_date": "2026-12-21",
-    "latest_signal_run_date": "2026-12-19",
-    "latest_signal_source_decision_date": "2026-12-18",
-    "market_data_asof": "2026-12-18",
+    "execution_pipeline_run_date": "2026-12-21",
+    "execution_pipeline_run_id": "50953459003",
+    "execution_source_code_sha": "ee3d56b13f050deceebb97a5b81812f976fef83c",
+    "expected_completed_market_session": "2026-12-21",
+    "latest_prediction_target_date": "2026-12-22",
+    "latest_signal_run_date": "2026-12-22",
+    "latest_signal_source_decision_date": "2026-12-21",
+    "market_data_asof": "2026-12-21",
     "message": "The prediction tape and market-data lineage are current under the published gate.",
-    "model_data_asof": "2026-12-18",
-    "pipeline_run_date": "2026-12-18",
-    "pipeline_run_id": "50413818306",
-    "pipeline_source_code_sha": "a68001828041b30549d467acef98894b41a8079b",
+    "model_data_asof": "2026-12-21",
+    "pipeline_run_date": "2026-12-21",
+    "pipeline_run_id": "50953459003",
+    "pipeline_source_code_sha": "ee3d56b13f050deceebb97a5b81812f976fef83c",
     "prediction_tape_paused": false,
     "publication_component_ages": {
       "decision": 0,
@@ -186,32 +186,32 @@
       "pipeline": 0
     },
     "publication_component_dates": {
-      "decision": "2026-12-18",
-      "execution": "2026-12-18",
-      "market_data": "2026-12-18",
-      "model_data": "2026-12-18",
-      "pipeline": "2026-12-18"
+      "decision": "2026-12-21",
+      "execution": "2026-12-21",
+      "market_data": "2026-12-21",
+      "model_data": "2026-12-21",
+      "pipeline": "2026-12-21"
     },
     "publication_session_age": 0,
     "stale_tickers": {}
   },
   "live_health": "IMMATURE",
   "live_health_reasons": [
-    "Only 57 live observations (60 required)"
+    "Only 58 live observations (60 required)"
   ],
   "macro_point_in_time_ok": true,
   "metrics": {
-    "backtest_auc": 0.5065933207708128,
-    "backtest_auc_p_value": 0.350628,
-    "backtest_auc_permutation_p_value": 0.33483258370814595,
-    "backtest_brier": 0.1640224697643862,
-    "backtest_brier_skill": -0.0032626545670086937,
-    "balanced_accuracy": 0.47368421052631576,
-    "live_auc": 0.5332409972299169,
-    "live_brier": 0.23981565331492083,
-    "live_brier_null": 0.24131436809616635,
-    "live_brier_skill": 0.006210632597008159,
-    "rolling_median_auc": 0.5550239234449761
+    "backtest_auc": 0.5156745269426568,
+    "backtest_auc_p_value": 0.180328,
+    "backtest_auc_permutation_p_value": 0.1809095452273863,
+    "backtest_brier": 0.16301763973763037,
+    "backtest_brier_skill": 0.002452361787320334,
+    "balanced_accuracy": 0.4723346828609986,
+    "live_auc": 0.5303643724696356,
+    "live_brier": 0.23638253035531123,
+    "live_brier_null": 0.23783933173365135,
+    "live_brier_skill": 0.006125149558354082,
+    "rolling_median_auc": 0.5557255244755245
   },
   "operator_validation": {
     "auc_p_value_max": 0.1,
@@ -225,12 +225,12 @@
       "one-sided AUC p-value is invalid or exceeds 0.10",
       "causal Brier skill is invalid or below 0.005",
       "prospective independent validation is pending",
-      "fixed prospective cohort: 57/60 outcomes; awaiting_60_outcomes"
+      "fixed prospective cohort: 58/60 outcomes; awaiting_60_outcomes"
     ],
     "status": "NOT_VALIDATED"
   },
   "prediction_interval": {
-    "empirical_coverage": 0.8942857142857142,
+    "empirical_coverage": 0.8914905768132496,
     "lower_quantile": 0.05,
     "nominal_coverage": 0.9,
     "object": "next-day VOO-minus-IEF return spread",
@@ -241,21 +241,21 @@
     "auc_method": "delong_structural_components_v1",
     "auc_p_max": 0.1,
     "brier_skill_min": 0.005,
-    "cohort_issuance_sha256": "78fec4ccdb020496b27555b643519b3901ff8a30e525b8084650c74273bf3e13",
-    "eligible_issued": 58,
-    "eligible_realized": 57,
+    "cohort_issuance_sha256": "319d0edcffe4c1cf03f821d43ba5ab7df7444a2afb4bd83dcb35e568ee5e419e",
+    "eligible_issued": 59,
+    "eligible_realized": 58,
     "independent_validation_ok": false,
     "inference_eligible": false,
     "locked_first_decision": "2026-09-24",
-    "locked_issued": 58,
-    "locked_last_decision": "2026-12-18",
+    "locked_issued": 59,
+    "locked_last_decision": "2026-12-21",
     "locked_pending_targets": [
-      "2026-12-21"
+      "2026-12-22"
     ],
-    "locked_realized": 57,
+    "locked_realized": 58,
     "method": "first 60 eligible issuances fixed before observing outcomes",
     "n_events": 19,
-    "n_nonevents": 38,
+    "n_nonevents": 39,
     "probability_source": "p_final_cal",
     "protocol_version": "causal-integrity-v4",
     "required_outcomes": 60,
