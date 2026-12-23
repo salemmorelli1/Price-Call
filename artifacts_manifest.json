@@ -1,8 +1,8 @@
 {
   "files": {
     "artifacts_dashboard/dashboard_snapshot.json": {
-      "bytes": 7863,
-      "sha256": "d43941261e2d6b75eeff8b72d848a24267d2b9c42e1110d4ff037b89fe6c12cf"
+      "bytes": 8043,
+      "sha256": "de86c1acfdffc799d2e2012dc9a0bad00e5265e14d51405817f4190159d8544f"
     },
     "artifacts_part0/part0_meta.json": {
       "bytes": 24147,
@@ -49,12 +49,12 @@
       "sha256": "ce685af1a6dc377f6737a5c4ab9292b70d5682ffb0f8a557ea2d57b42197a667"
     },
     "artifacts_part3/prediction_log.csv": {
-      "bytes": 123956,
-      "sha256": "84f939a029c8faeb32c2a44aaba386bf295c9f4ea8d2f7441d220dd327aef5a2"
+      "bytes": 124228,
+      "sha256": "8503285ec7e6998897b0b197588d794239b4cfdcd072a9194c5f271e83e1655b"
     },
     "artifacts_part3_v1/part3_summary.json": {
-      "bytes": 3767,
-      "sha256": "051f75c72aec989d58e652a276dc805f65fda3b0996044e1e4ac5c462d50af79"
+      "bytes": 3764,
+      "sha256": "bc65422f2322185d6f28f34950791c69bfd7c9b6b9553c3a8d29242612b81415"
     },
     "artifacts_part3_v1/v1_final_production_governance.csv": {
       "bytes": 17142,
@@ -94,23 +94,23 @@
     },
     "artifacts_part9/backfill_run_date.txt": {
       "bytes": 11,
-      "sha256": "cd80e5c6a9bd233d81a4865df55bfc0da128d67c687f2a00475021990b81ac34"
+      "sha256": "1ec37e7080f261ec6ff2dc3ed0f71e4b3e8d912d76fec984ddec5cf7ac512922"
     },
     "artifacts_part9/backfill_status.json": {
       "bytes": 295,
-      "sha256": "f5d64d2fef9139d3959ec914920ac44309808e056d6742499dae51ffc7bbb7b2"
+      "sha256": "aecda5a58a7c3a6a15025ce4a5b52e491e5ed5d3cea844b24806f82da135427f"
     },
     "artifacts_part9/live_attribution_report.json": {
-      "bytes": 5378,
-      "sha256": "d8bd75de43b71c953dd87f9a3534143ec051417c4045c3b6779642b9480360dc"
+      "bytes": 4680,
+      "sha256": "ecf851a6183afa7033ead839c0e6f2d415603bdc6b532d1c26d611b9fdc367be"
     },
     "index.html": {
-      "bytes": 134708,
-      "sha256": "fc52e56b797994e5363341d8897a5cf0caf7620e4c8837614db2537e146a49d4"
+      "bytes": 134746,
+      "sha256": "03ed1d0cc4b73be56af073274dd6fbd13a8582cb54d49ce84ec9b83e0759b064"
     }
   },
-  "generated_at_utc": "2026-12-22T02:50:11.120222+00:00",
-  "github_run_id": "50953459003",
+  "generated_at_utc": "2026-12-23T00:38:40.048211+00:00",
+  "github_run_id": "51210018313",
   "protocol_version": "causal-integrity-v4",
-  "source_code_sha": "ee3d56b13f050deceebb97a5b81812f976fef83c"
+  "source_code_sha": "ec2fbcc398f97c8c85ae45baf7d3afb4015e1937"
 }
