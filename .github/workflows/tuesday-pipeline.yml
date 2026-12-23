@@ -164,6 +164,7 @@ jobs:
           python - <<'PYEOF'
           import os
           from pathlib import Path
+          from artifact_integrity import read_json_strict
           from production_readiness import production_session_gate
 
           event = os.environ.get("GITHUB_EVENT_NAME", "")
@@ -187,7 +188,12 @@ jobs:
               if status == "AWAITING_SETTLEMENT":
                   f.write("- Target already closed; awaiting the next settled session. No forecast issued.\n")
               if status == "ALREADY_COMPLETE":
-                  f.write("- Pipeline steps skipped: this session was already processed.\n")
+                  publication = read_json_strict(Path("artifacts_part10_bot/pipeline_status.json"))
+                  run_id = publication["github_run_id"]
+                  attempt = publication["github_run_attempt"]
+                  repo_url = f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}"
+                  run_url = f"{repo_url}/actions/runs/{run_id}/attempts/{attempt}"
+                  f.write(f"- [Open the run that published this forecast]({run_url}).\n")
           PYEOF
 
       - name: Run pipeline
@@ -237,7 +243,7 @@ jobs:
       - name: Reconcile prospective outcomes from verified Part 0 closes
         if: steps.pipeline.outputs.ready == 'true'
         run: |
-          python backfill_realized.py --close-source part0
+          python backfill_realized.py --close-source part0 --session "$PRICECALL_RUN_DATE_ET"
           python - <<'PYEOF'
           from pathlib import Path
           import os

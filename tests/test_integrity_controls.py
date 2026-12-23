@@ -1,4 +1,7 @@
 import json
+import os
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -48,10 +51,16 @@ def test_workflows_publish_dashboard_and_manifest():
         assert "--strategy-option=ours" not in text
 
 
-def test_backfill_process_propagates_failure_exit_code():
-    text = Path("backfill_realized.py").read_text(encoding="utf-8")
-    assert 'raise SystemExit(main(parser.parse_args().close_source))' in text
-    assert "Part 3 summary regeneration failed after backfill" in text
+def test_backfill_process_propagates_failure_exit_code(tmp_path):
+    script = Path("backfill_realized.py").resolve()
+    result = subprocess.run(
+        [sys.executable, str(script), "--session", "2026-12-21"],
+        env={**os.environ, "PRICECALL_ROOT": str(tmp_path)},
+        capture_output=True, text=True,
+    )
+    assert result.returncode == 1
+    assert "prediction_log.csv is missing" in result.stdout
+    assert "Part 3 summary regeneration failed after backfill" in script.read_text(encoding="utf-8")
 
 
 def test_workflows_retry_pending_targets_and_reconcile_before_prospective_scoring():
