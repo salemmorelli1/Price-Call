@@ -25,7 +25,7 @@ import numpy as np
 import pandas as pd
 
 from artifact_integrity import PROTOCOL_VERSION, current_evidence_mask, write_json_strict
-from market_calendar import latest_completed_xnys_session
+from market_calendar import _calendar, latest_completed_xnys_session
 
 try:
     import yfinance as yf
@@ -201,6 +201,7 @@ def _download_close_history(start: pd.Timestamp, end: pd.Timestamp) -> pd.DataFr
 
     _max_attempts = 3
     _last_exc: Optional[Exception] = None
+    last_incomplete_history = None
 
     for _attempt in range(1, _max_attempts + 1):
         try:
@@ -231,24 +232,32 @@ def _download_close_history(start: pd.Timestamp, end: pd.Timestamp) -> pd.DataFr
                 if "Close" in data.columns.get_level_values(0):
                     close = data["Close"].copy()
                 else:
-                    close = data.xs("Close", axis=1, level=0, drop_level=True).copy()
+                    close = data.xs("Close", axis=1, level=1).copy()
             else:
                 close = data.copy()
 
             close.index = pd.to_datetime(close.index).tz_localize(None).normalize()
             close = close[[c for c in ["VOO", "IEF"] if c in close.columns]].copy()
-            close = close.dropna(how="any")
+            close = close.apply(pd.to_numeric, errors="coerce")
+            close = close.where(np.isfinite(close) & close.gt(0)).dropna(how="any")
             close = close.loc[close.index <= end]
 
             if close.empty or not {"VOO", "IEF"}.issubset(close.columns):
                 raise RuntimeError("yfinance returned empty or incomplete data for VOO/IEF.")
 
+            if end not in close.index:
+                last_incomplete_history = close
+                raise RuntimeError(f"Exact VOO/IEF close for {end.date()} is not available.")
             return close
 
         except Exception as _exc:
             _last_exc = _exc
             print(f"[backfill] Download attempt {_attempt}/{_max_attempts} failed: {_exc}")
 
+    if last_incomplete_history is not None:
+        # main reports DATA_PENDING without writing. Never splice observations
+        # from different adjusted-price downloads into a synthetic pair.
+        return last_incomplete_history
     raise RuntimeError(
         f"Unable to download usable VOO/IEF close history for backfill "
         f"after {_max_attempts} attempts. Last error: {_last_exc}"
@@ -409,7 +418,7 @@ def _compute_direction_hit(row: pd.Series) -> float:
 # -----------------------------------------------------------------------------
 # Main
 # -----------------------------------------------------------------------------
-def main(close_source: str = "yahoo") -> int:
+def main(close_source: str = "yahoo", *, session: str | None = None) -> int:
     print(f"ROOT: {PROJECT_DIR}")
     print(f"IN_COLAB: {IN_COLAB}")
     print(f"Prediction log exists: {PREDLOG_PATH.exists()}")
@@ -458,6 +467,12 @@ def main(close_source: str = "yahoo") -> int:
         
     start = df[decision_col].dropna().min() - pd.Timedelta(days=20)
     end = latest_completed_xnys_session()
+    if session is not None:
+        selected = pd.Timestamp(session)
+        if (pd.isna(selected) or selected.date().isoformat() != session or selected > end
+                or not _calendar().is_session(selected)):
+            raise ValueError(f"Backfill requires a settled XNYS session in YYYY-MM-DD format: {session!r}")
+        end = selected
     if close_source == "part0":
         close = _part0_close_history(PROJECT_DIR, end)
     elif close_source == "yahoo":
@@ -704,5 +719,7 @@ def main(close_source: str = "yahoo") -> int:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--close-source", choices=("yahoo", "part0"), default="yahoo")
-    raise SystemExit(main(parser.parse_args().close_source))
+    parser.add_argument("--session", help="Settled XNYS session chosen by the workflow gate (YYYY-MM-DD)")
+    args = parser.parse_args()
+    raise SystemExit(main(args.close_source, session=args.session))
     

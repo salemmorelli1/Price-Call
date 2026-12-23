@@ -2,6 +2,8 @@
 
 import json
 import sys
+from pathlib import Path
+from unittest.mock import Mock
 
 import numpy as np
 import pandas as pd
@@ -70,6 +72,116 @@ def test_backfill_defers_without_writing_when_current_target_pair_is_absent(tmp_
     before = ledger.read_bytes()
     assert backfill.main() == 75
     assert ledger.read_bytes() == before
+
+
+@pytest.mark.parametrize("layout", ["field_first", "ticker_first", "flat"])
+def test_yahoo_retries_for_exact_pair_in_one_download(monkeypatch, layout):
+    import backfill_realized as backfill
+
+    start, end, future = pd.to_datetime(["2026-12-21", "2026-12-22", "2026-12-23"])
+    first = pd.DataFrame({"VOO": [100., 110., 120.], "IEF": [50., np.nan, 52.]},
+                         index=[start, end, future])
+    second = pd.DataFrame({"VOO": [99., 109., 119.], "IEF": [49., 51., 52.]},
+                          index=[start, end, future])
+    for frame in (first, second):
+        if layout == "field_first":
+            frame.columns = pd.MultiIndex.from_product([["Close"], frame.columns])
+        elif layout == "ticker_first":
+            frame.columns = pd.MultiIndex.from_product([frame.columns, ["Close"]])
+    download = Mock(side_effect=[first, second])
+    monkeypatch.setattr(backfill.yf, "download", download)
+    monkeypatch.setattr(backfill.yf, "set_tz_cache_location", lambda path: None)
+    monkeypatch.setattr("time.sleep", lambda seconds: None)
+    actual = backfill._download_close_history(start, end)
+    assert list(actual.index) == [start, end]
+    assert actual.to_dict("list") == {"VOO": [99., 109.], "IEF": [49., 51.]}
+    assert download.call_count == 2
+    assert all(call.kwargs["end"] == future.date().isoformat() for call in download.call_args_list)
+
+
+def test_yahoo_retry_exhaustion_preserves_pending_or_download_failure(tmp_path, monkeypatch):
+    import backfill_realized as backfill
+
+    start, end = pd.to_datetime(["2026-09-25", "2026-09-28"])
+    ledger = tmp_path / "artifacts_part3/prediction_log.csv"
+    ledger.parent.mkdir()
+    pd.DataFrame([_issued_row()]).to_csv(ledger, index=False)
+    before = ledger.read_bytes()
+    monkeypatch.setattr(backfill, "PROJECT_DIR", tmp_path)
+    monkeypatch.setattr(backfill, "PREDLOG_PATH", ledger)
+    monkeypatch.setattr(backfill, "latest_completed_xnys_session", lambda: end)
+    monkeypatch.setattr(backfill.yf, "set_tz_cache_location", lambda path: None)
+    monkeypatch.setattr("time.sleep", lambda seconds: None)
+    # Neither response has a valid pair for the target, even taken together.
+    a = pd.DataFrame({"VOO": [100., 110.], "IEF": [50., np.nan]}, index=[start, end])
+    b = pd.DataFrame({"VOO": [99., np.inf], "IEF": [49., 51.]}, index=[start, end])
+    download = Mock(side_effect=[a, b, TimeoutError("timed out")])
+    monkeypatch.setattr(backfill.yf, "download", download)
+    assert backfill.main() == 75
+    assert download.call_count == 3
+    assert ledger.read_bytes() == before
+    assert not (tmp_path / "artifacts_part9/backfill_run_date.txt").exists()
+    download = Mock(side_effect=TimeoutError("timed out"))
+    monkeypatch.setattr(backfill.yf, "download", download)
+    with pytest.raises(RuntimeError, match="after 3 attempts"):
+        backfill.main()
+    assert download.call_count == 3
+    assert ledger.read_bytes() == before
+
+
+def test_backfill_gate_download_and_marker_share_one_session_across_settlement(tmp_path, monkeypatch):
+    import backfill_realized as backfill
+    import market_calendar
+
+    workflow = Path(".github/workflows/daily-backfill.yml").read_text()
+
+    def run_python_step(name):
+        step = workflow.split(f"      - name: {name}\n", 1)[1]
+        body = step.split("python - <<'PYEOF'\n", 1)[1].split("          PYEOF", 1)[0]
+        exec(compile("\n".join(line[10:] for line in body.splitlines()), name, "exec"), {})
+
+    ledger = tmp_path / "artifacts_part3/prediction_log.csv"
+    ledger.parent.mkdir()
+    pd.DataFrame([_issued_row(evidence_eligible=0)]).to_csv(ledger, index=False)
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("GITHUB_OUTPUT", str(tmp_path / "output"))
+    monkeypatch.setenv("GITHUB_ENV", str(tmp_path / "env"))
+    selected = pd.Timestamp("2026-12-21")
+    later = pd.Timestamp("2026-12-22")
+    monkeypatch.setattr(market_calendar, "latest_completed_xnys_session", lambda: selected)
+    run_python_step("Check for an unprocessed completed XNYS session")
+    assert (tmp_path / "output").read_text().splitlines() == ["run=true", "status=RUN"]
+    key, day = (tmp_path / "env").read_text().strip().split("=")
+    assert (key, day) == ("PRICECALL_RUN_DATE_ET", "2026-12-21")
+    monkeypatch.setenv(key, day)
+    monkeypatch.setattr(market_calendar, "latest_completed_xnys_session", lambda: later)
+    monkeypatch.setattr(backfill, "latest_completed_xnys_session", lambda: later)
+    monkeypatch.setattr(backfill, "PROJECT_DIR", tmp_path)
+    monkeypatch.setattr(backfill, "PREDLOG_PATH", ledger)
+    summary = tmp_path / "artifacts_part3_v1/part3_summary.json"
+    summary.parent.mkdir()
+    summary.write_text('{"live_realized_dates": 0}', encoding="utf-8")
+    (tmp_path / "part9_live_attribution.py").write_text(
+        "class Part9Config: pass\ndef generate_live_report(config): return {'n_live_realized': 0}\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setitem(sys.modules, "part9_live_attribution", sys.modules.get("part9_live_attribution"))
+    closed = pd.DataFrame({"VOO": [100.], "IEF": [50.]}, index=[selected])
+    download = Mock(return_value=closed)
+    monkeypatch.setattr(backfill, "_download_close_history", download)
+    assert 'python backfill_realized.py --session "$PRICECALL_RUN_DATE_ET"' in workflow
+    assert backfill.main(session=day) == 0
+    assert download.call_args.args[1] == selected
+    run_python_step("Record successful backfill date")
+    assert (tmp_path / "artifacts_part9/backfill_run_date.txt").read_text().strip() == day
+    # A same-day marker with no verified publication cannot authorize a skip.
+    monkeypatch.setattr(market_calendar, "latest_completed_xnys_session", lambda: selected)
+    with pytest.raises(RuntimeError, match="unverified publication"):
+        run_python_step("Check for an unprocessed completed XNYS session")
+    for invalid in ("2026-12-23", "2026-12-20", "2026-12-21T00:00:00"):
+        with pytest.raises(ValueError, match="settled XNYS"):
+            backfill.main(session=invalid)
+    assert download.call_count == 1
 
 
 def test_production_close_source_requires_observed_exact_pair(tmp_path, monkeypatch):
@@ -164,18 +276,20 @@ def test_production_reconciles_due_outcome_before_publishing_cohort(tmp_path, mo
     )
     monkeypatch.setattr(backfill, "PROJECT_DIR", tmp_path)
     monkeypatch.setattr(backfill, "PREDLOG_PATH", ledger)
-    monkeypatch.setattr(backfill, "latest_completed_xnys_session", lambda: pd.Timestamp("2026-09-28"))
-    monkeypatch.setattr(backfill, "_part0_close_history", lambda root, end: close)
+    monkeypatch.setattr(backfill, "latest_completed_xnys_session", lambda: pd.Timestamp("2026-09-29"))
+    observed = Mock(return_value=close)
+    monkeypatch.setattr(backfill, "_part0_close_history", observed)
 
     original_part9 = sys.modules.get("part9_live_attribution")
     try:
-        result = backfill.main(close_source="part0")
+        result = backfill.main(close_source="part0", session="2026-09-28")
     finally:
         if original_part9 is None:
             sys.modules.pop("part9_live_attribution", None)
         else:
             sys.modules["part9_live_attribution"] = original_part9
     assert result == 0
+    observed.assert_called_once_with(tmp_path, pd.Timestamp("2026-09-28"))
     frozen, realized = list(pd.read_csv(ledger).itertuples(index=False))
     assert frozen.px_voo_realized == 710.79
     assert frozen.px_voo_outcome_anchor == 706.98999

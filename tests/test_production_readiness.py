@@ -133,16 +133,28 @@ def test_runner_stops_before_training_after_pending_inputs(monkeypatch, pending_
 
 
 def recovery_publication(tmp_path, monkeypatch, *, complete=False, eligible=0):
-    from artifact_integrity import write_json_strict
+    from artifact_integrity import PROTOCOL_VERSION, write_json_strict
 
+    day = "2026-09-30"
     write_json_strict(tmp_path / "artifacts_part0/part0_meta.json", {
-        "market_data_asof": "2026-09-30", "historical_point_in_time_complete": complete,
+        "market_data_asof": day, "historical_point_in_time_complete": complete,
     })
+    write_json_strict(tmp_path / "artifacts_part1/part1_meta.json", {
+        "expected_completed_market_session": day,
+    })
+    write_json_strict(tmp_path / "artifacts_part10_bot/pipeline_status.json", {
+        "pipeline_run_date": day, "expected_completed_market_session": day, "market_data_asof": day,
+        "result": "verified", "protocol_version": PROTOCOL_VERSION,
+        "source_code_sha": "a" * 40, "github_run_id": "99887766554433221", "github_run_attempt": "2",
+    })
+    (tmp_path / "artifacts_part10_bot/pipeline_run_date.txt").write_text(day)
     path = tmp_path / "artifacts_part3/prediction_log.csv"
     path.parent.mkdir()
     pd.DataFrame([{
         "decision_date": "2026-09-30", "target_date": "2026-10-01",
-        "model_protocol_version": "causal-integrity-v4", "evidence_eligible": eligible,
+        "model_protocol_version": PROTOCOL_VERSION, "evidence_eligible": eligible,
+        "model_code_sha": "a" * 40, "pipeline_run_id": "99887766554433221.0", "pipeline_run_attempt": "2.0",
+        "forecast_issued_at_utc": "2026-09-30T23:00:00Z",
     }]).to_csv(path, index=False)
     monkeypatch.setattr(readiness, "verify_run_manifest", lambda root: [])
 
@@ -166,6 +178,96 @@ def test_recovery_requires_verified_publication(tmp_path, monkeypatch):
     monkeypatch.setattr(readiness, "verify_run_manifest", lambda root: ["ledger hash differs"])
     with pytest.raises(RuntimeError, match="unverified publication"):
         readiness.retry_incomplete_macro_session(tmp_path, "2026-09-30", now="2026-10-01T03:00:00Z")
+
+
+@pytest.mark.parametrize("damage", [
+    "missing_row", "duplicate_row", "wrong_target", "wrong_run", "wrong_attempt",
+    "wrong_code", "wrong_input_date", "unverified_status", "unknown_eligibility",
+    "missing_issuance", "before_settlement", "late_issuance",
+])
+def test_gate_rejects_inconsistent_published_decision(tmp_path, monkeypatch, damage):
+    # These cases simulate internally inconsistent files even after hashing.
+    recovery_publication(tmp_path, monkeypatch, complete=(damage != "unknown_eligibility"))
+    ledger = tmp_path / "artifacts_part3/prediction_log.csv"
+    rows = pd.read_csv(ledger, dtype=str)
+    fields = {
+        "wrong_target": ("target_date", "2026-10-02"),
+        "wrong_run": ("pipeline_run_id", "99887766554433220.0"),
+        "wrong_attempt": ("pipeline_run_attempt", "1"),
+        "wrong_code": ("model_code_sha", "b" * 40),
+        "unknown_eligibility": ("evidence_eligible", ""),
+        "missing_issuance": ("forecast_issued_at_utc", ""),
+        "before_settlement": ("forecast_issued_at_utc", "2026-09-30T20:10:00Z"),
+        "late_issuance": ("forecast_issued_at_utc", "2026-10-01T20:00:00Z"),
+    }
+    if damage in fields:
+        column, value = fields[damage]
+        rows.loc[0, column] = value
+    elif damage == "missing_row":
+        rows = rows.iloc[:0]
+    elif damage == "duplicate_row":
+        rows = pd.concat([rows, rows], ignore_index=True)
+    elif damage == "wrong_input_date":
+        (tmp_path / "artifacts_part1/part1_meta.json").write_text(
+            '{"expected_completed_market_session":"2026-09-29"}'
+        )
+    elif damage == "unverified_status":
+        path = tmp_path / "artifacts_part10_bot/pipeline_status.json"
+        path.write_text(json.dumps({**json.loads(path.read_text()), "result": "pending"}))
+    rows.to_csv(ledger, index=False)
+    with pytest.raises((ValueError, RuntimeError), match="decision|target|differs|verified|ineligible|issuance"):
+        readiness.production_session_gate(tmp_path, now="2026-10-01T03:00:00Z")
+
+
+def test_gates_and_summary_on_committed_publication(tmp_path, monkeypatch):
+    from artifact_integrity import REQUIRED_PUBLISHED_FILES, build_run_manifest, write_json_strict
+    from market_calendar import _calendar, next_xnys_session
+
+    workflow = Path(".github/workflows/tuesday-pipeline.yml").read_text()
+    block = workflow.split('        id: gate\n', 1)[1].split("python - <<'PYEOF'\n", 1)[1]
+    source = "\n".join(line[10:] for line in block.split("          PYEOF", 1)[0].splitlines())
+    for rel in (*REQUIRED_PUBLISHED_FILES, "artifacts_manifest.json"):
+        target = tmp_path / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(rel, target)
+    # The live fixture can later contain a genuine incomplete-macro publication.
+    # Exercise the completed branch deterministically on this private copy.
+    meta_path = tmp_path / "artifacts_part0/part0_meta.json"
+    meta = json.loads(meta_path.read_text())
+    if meta.get("historical_point_in_time_complete") is False:
+        write_json_strict(meta_path, {**meta, "historical_point_in_time_complete": True})
+        write_json_strict(tmp_path / "artifacts_manifest.json", build_run_manifest(tmp_path))
+    status = json.loads((tmp_path / "artifacts_part10_bot/pipeline_status.json").read_text())
+    day = status["pipeline_run_date"]
+    clock = pd.Timestamp(status["completed_at_utc"])
+    next_clock = _calendar().session_close(next_xnys_session(day)) + pd.Timedelta(hours=1)
+    assert readiness.production_session_gate(tmp_path, now=next_clock)[2] == "RUN"
+    select = readiness.production_session_gate
+    assert select(tmp_path, now=clock) == (day, day, "ALREADY_COMPLETE")
+    monkeypatch.setattr(readiness, "production_session_gate", lambda root: select(root, now=clock))
+    monkeypatch.chdir(tmp_path)
+    for key in ("GITHUB_OUTPUT", "GITHUB_ENV", "GITHUB_STEP_SUMMARY"):
+        monkeypatch.setenv(key, str(tmp_path / key))
+    monkeypatch.setenv("GITHUB_SERVER_URL", "https://github.com")
+    monkeypatch.setenv("GITHUB_REPOSITORY", "example/price-call")
+    exec(compile(source, "<workflow session gate>", "exec"), {})
+    url = f"https://github.com/example/price-call/actions/runs/{status['github_run_id']}/attempts/{status['github_run_attempt']}"
+    assert url in (tmp_path / "GITHUB_STEP_SUMMARY").read_text()
+    assert "run=false" in (tmp_path / "GITHUB_OUTPUT").read_text()
+    assert not (tmp_path / "GITHUB_ENV").exists()
+
+    marker = tmp_path / "artifacts_part10_bot/pipeline_run_date.txt"
+    original = marker.read_bytes()
+    marker.unlink()
+    with pytest.raises(RuntimeError, match="missing"):
+        select(tmp_path, now=clock)
+    marker.write_text(_calendar().previous_session(pd.Timestamp(day)).date().isoformat())
+    with pytest.raises(RuntimeError, match="manifest"):
+        select(tmp_path, now=clock)
+    marker.write_bytes(original)
+    (tmp_path / "artifacts_part3/prediction_log.csv").unlink()
+    with pytest.raises(RuntimeError, match="prediction_log"):
+        select(tmp_path, now=clock)
 
 
 @pytest.mark.parametrize("result,expected_exit,output", [(75, 0, "ready=false"), (1, 1, ""), (0, 0, "ready=true")])

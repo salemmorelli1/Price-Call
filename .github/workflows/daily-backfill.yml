@@ -102,12 +102,18 @@ jobs:
           import pandas as pd
           from backfill_realized import pending_eligible_targets
           from market_calendar import latest_completed_xnys_session
+          from production_readiness import verify_published_bundle
           session = latest_completed_xnys_session()
           session_date = session.date().isoformat()
           marker = Path("artifacts_part9/backfill_run_date.txt")
           completed = marker.read_text(encoding="utf-8").strip() if marker.exists() else ""
           pending = pending_eligible_targets(pd.read_csv("artifacts_part3/prediction_log.csv"), session)
           should_run = completed != session_date or bool(pending)
+          if should_run:
+              with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
+                  env.write(f"PRICECALL_RUN_DATE_ET={session_date}\n")
+          else:
+              verify_published_bundle(Path("."))
           status = "RUN" if should_run else "ALREADY_COMPLETE"
           print(f"latest_xnys_session={session_date} completed={completed or 'none'} "
                 f"pending_eligible_targets={[day.date().isoformat() for day in pending]} status={status}")
@@ -121,7 +127,7 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         run: |
           set +e
-          python backfill_realized.py
+          python backfill_realized.py --session "$PRICECALL_RUN_DATE_ET"
           result=$?
           set -e
           if [ "$result" -eq 75 ]; then
@@ -145,11 +151,11 @@ jobs:
         if: steps.backfill.outputs.ready == 'true'
         run: |
           python - <<'PYEOF'
+          import os
           from pathlib import Path
-          from market_calendar import latest_completed_xnys_session
           marker = Path("artifacts_part9/backfill_run_date.txt")
           marker.parent.mkdir(parents=True, exist_ok=True)
-          marker.write_text(latest_completed_xnys_session().date().isoformat() + "\n", encoding="utf-8")
+          marker.write_text(os.environ["PRICECALL_RUN_DATE_ET"] + "\n", encoding="utf-8")
           PYEOF
           python artifact_integrity.py --root . --write-backfill-status --status-only
 
