@@ -1,3 +1,3 @@
 Date,sleeve,weight,is_alpha,alpha_state,model_protocol_version,model_code_sha,pipeline_run_id,pipeline_run_attempt,source_decision_date
-2026-12-21,VOO,0.6,0,SHADOW,causal-integrity-v4,ee3d56b13f050deceebb97a5b81812f976fef83c,50953459003,1,2026-12-21
-2026-12-21,IEF,0.4,0,SHADOW,causal-integrity-v4,ee3d56b13f050deceebb97a5b81812f976fef83c,50953459003,1,2026-12-21
+2026-12-22,VOO,0.6,0,SHADOW,causal-integrity-v4,346fd3501cf87e6a111d007f1fbe1d1d5fc37300,51211318493,1,2026-12-22
+2026-12-22,IEF,0.4,0,SHADOW,causal-integrity-v4,346fd3501cf87e6a111d007f1fbe1d1d5fc37300,51211318493,1,2026-12-22
