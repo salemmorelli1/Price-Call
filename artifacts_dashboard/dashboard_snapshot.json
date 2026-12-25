@@ -2,9 +2,9 @@
   "alpha_reason": "fail_closed_live_veto",
   "alpha_state": "FLAT_VETOED",
   "bot_mode": "DRY_RUN",
-  "data_freshness_ok": true,
+  "data_freshness_ok": false,
   "decision_date": "2026-12-23T00:00:00",
-  "deployment_mode": "DEFENSE_ONLY",
+  "deployment_mode": "NO_ACTION_STALE",
   "evidence": {
     "cohort": "causal-integrity-v4",
     "eligible_realized": 60,
@@ -15,7 +15,7 @@
     "n_positive": 19,
     "progress_pct": 100.0,
     "selection": "first_60_eligible_issuances",
-    "total_current_realized": 60
+    "total_current_realized": 61
   },
   "execution_lineage_ok": true,
   "final_pass": false,
@@ -108,9 +108,9 @@
         },
         "execution_lineage_ok": true
       },
-      "passed": true,
+      "passed": false,
       "required": {
-        "every_component_session": "2026-12-23",
+        "every_component_session": "2026-12-24",
         "execution_lineage_ok": true
       }
     },
@@ -158,32 +158,32 @@
     "target_voo": 0.6
   },
   "lineage": {
-    "backfill_run_date": "2026-12-23",
-    "backfill_run_id": "51476268442",
-    "backfill_source_code_sha": "1377dff9b5a21d4f2a8c0f8e0baa61a17aab6c1f",
+    "backfill_run_date": "2026-12-24",
+    "backfill_run_id": "51694358398",
+    "backfill_source_code_sha": "3d24ca071a9d3e6b6bddb821458e5caaf6ac4e80",
     "execution_decision_date": "2026-12-23",
     "execution_lineage_failures": [],
     "execution_lineage_ok": true,
     "execution_pipeline_run_date": "2026-12-23",
     "execution_pipeline_run_id": "51476268442",
     "execution_source_code_sha": "1377dff9b5a21d4f2a8c0f8e0baa61a17aab6c1f",
-    "expected_completed_market_session": "2026-12-23",
+    "expected_completed_market_session": "2026-12-24",
     "latest_prediction_target_date": "2026-12-24",
     "latest_signal_run_date": "2026-12-24",
     "latest_signal_source_decision_date": "2026-12-23",
     "market_data_asof": "2026-12-23",
-    "message": "The prediction tape and market-data lineage are current under the published gate.",
+    "message": "The dashboard is serving the last successful production snapshot (market 2026-12-23, model 2026-12-23); the latest completed XNYS session is 2026-12-24. Backfill updates do not make the forecast current.",
     "model_data_asof": "2026-12-23",
     "pipeline_run_date": "2026-12-23",
     "pipeline_run_id": "51476268442",
     "pipeline_source_code_sha": "1377dff9b5a21d4f2a8c0f8e0baa61a17aab6c1f",
-    "prediction_tape_paused": false,
+    "prediction_tape_paused": true,
     "publication_component_ages": {
-      "decision": 0,
-      "execution": 0,
-      "market_data": 0,
-      "model_data": 0,
-      "pipeline": 0
+      "decision": 1,
+      "execution": 1,
+      "market_data": 1,
+      "model_data": 1,
+      "pipeline": 1
     },
     "publication_component_dates": {
       "decision": "2026-12-23",
@@ -192,14 +192,13 @@
       "model_data": "2026-12-23",
       "pipeline": "2026-12-23"
     },
-    "publication_session_age": 0,
+    "publication_session_age": 1,
     "stale_tickers": {}
   },
   "live_health": "WARN",
   "live_health_reasons": [
-    "AUC t-stat=0.24 < 2.0 WARN THRESHOLD",
-    "ECE=0.1163 > 0.08 WARN",
-    "Feature drift: 9 features severely drifted: ['alpha_credit_spread', 'alpha_breadth', 'alpha_tech_relative']"
+    "AUC t-stat=0.30 < 2.0 WARN THRESHOLD",
+    "ECE=0.1111 > 0.08 WARN"
   ],
   "macro_point_in_time_ok": true,
   "metrics": {
@@ -208,11 +207,11 @@
     "backtest_auc_permutation_p_value": 0.20089955022488756,
     "backtest_brier": 0.16286914383623294,
     "backtest_brier_skill": 0.0024999031413819317,
-    "balanced_accuracy": 0.4698331193838254,
-    "live_auc": 0.5198973042362003,
-    "live_brier": 0.22986810211746544,
-    "live_brier_null": 0.23123676264487283,
-    "live_brier_skill": 0.005918871251961999,
+    "balanced_accuracy": 0.4805764411027569,
+    "live_auc": 0.5250626566416039,
+    "live_brier": 0.2267419156009171,
+    "live_brier_null": 0.228097836356765,
+    "live_brier_skill": 0.005944470482099118,
     "rolling_median_auc": 0.5559937727036846
   },
   "operator_validation": {
@@ -226,6 +225,7 @@
       "governance publication has not cleared its gate (FAIL_CLOSED_NEUTRAL)",
       "one-sided AUC p-value is invalid or exceeds 0.10",
       "causal Brier skill is invalid or below 0.005",
+      "published production is 1 completed XNYS session(s) behind (expected 2026-12-24)",
       "prospective independent validation is pending",
       "fixed prospective cohort: 60/60 outcomes; thresholds_not_met"
     ],
@@ -250,7 +250,7 @@
     "brier_skill_min": 0.005,
     "cohort_issuance_sha256": "77a7bfc80263d2f08bb411f3bea1fe46a79e2c196484e4e451e5929767476031",
     "eligible_issued": 61,
-    "eligible_realized": 60,
+    "eligible_realized": 61,
     "independent_validation_ok": false,
     "inference_eligible": true,
     "locked_first_decision": "2026-09-24",
@@ -269,7 +269,7 @@
     "status": "thresholds_not_met"
   },
   "protocol_version": "causal-integrity-v4",
-  "publication_freshness_ok": true,
+  "publication_freshness_ok": false,
   "publish_mode": "FAIL_CLOSED_NEUTRAL",
   "regime": "high_vol",
   "source_data_freshness_ok": true,
