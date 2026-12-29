@@ -6,32 +6,32 @@
     "ece": 0.10599450142725055
   },
   "classification_stats_backtest": {
-    "accuracy": 0.49372862029646525,
+    "accuracy": 0.4985754985754986,
     "accuracy_null": "class-balanced label permutation",
-    "auc": 0.5100687892493085,
-    "balanced_accuracy": 0.51829554417388,
+    "auc": 0.5202508560072152,
+    "balanced_accuracy": 0.5265212585101883,
     "better_than_null_acc_1pct": false,
-    "better_than_null_acc_5pct": false,
+    "better_than_null_acc_5pct": true,
     "better_than_null_auc_1pct": false,
     "better_than_null_auc_5pct": false,
-    "brier": 0.1636443349531017,
-    "brier_null": 0.16320690224704687,
-    "brier_skill_score": -0.002680233493585149,
+    "brier": 0.1626284243807514,
+    "brier_null": 0.1631365634190259,
+    "brier_skill_score": 0.003114808399254154,
     "inference_eligible": true,
     "inference_status": "eligible",
-    "matthews_corrcoef": 0.029582501630335156,
+    "matthews_corrcoef": 0.04287827716243328,
     "minimum_class_count": 5,
-    "n": 1754,
-    "n_negative": 1395,
+    "n": 1755,
+    "n_negative": 1396,
     "n_positive": 359,
-    "p_value_accuracy": 0.11894052973513243,
-    "p_value_accuracy_better": 0.11894052973513243,
-    "p_value_accuracy_worse": 0.9005497251374313,
-    "p_value_auc_better": 0.28285857071464265,
-    "p_value_auc_worse": 0.7176411794102948,
+    "p_value_accuracy": 0.041979010494752625,
+    "p_value_accuracy_better": 0.041979010494752625,
+    "p_value_accuracy_worse": 0.9660169915042479,
+    "p_value_auc_better": 0.11744127936031984,
+    "p_value_auc_worse": 0.8830584707646177,
     "permutation_count": 2000,
-    "t_stat_accuracy": 1.2350987818762875,
-    "t_stat_auc": 0.5914301579338734,
+    "t_stat_accuracy": 1.7423922443366036,
+    "t_stat_auc": 1.179532272559451,
     "worse_than_null_acc_1pct": false,
     "worse_than_null_acc_5pct": false,
     "worse_than_null_auc_1pct": false,
@@ -51,7 +51,7 @@
     "brier": 0.22376713186769093,
     "brier_null": 0.22506016575537033,
     "brier_skill_score": 0.005745281412928294,
-    "estimated_annual_edge_bps": -0.3116853189444136,
+    "estimated_annual_edge_bps": -0.7961501771110355,
     "estimated_annual_edge_source": "part2_active_ret_net_mean",
     "inference_eligible": true,
     "inference_status": "eligible",
@@ -111,13 +111,39 @@
     "worse_than_null_auc_1pct": false,
     "worse_than_null_auc_5pct": false
   },
-  "current_cohort_eligible_predictions": 62,
-  "current_cohort_predictions": 62,
+  "current_cohort_eligible_predictions": 63,
+  "current_cohort_predictions": 63,
   "evidence_cohort": "causal-integrity-v4",
-  "generated_at": "2026-12-29T03:08:16.245668+00:00",
+  "feature_drift": {
+    "most_drifted": [
+      {
+        "feature": "alpha_credit_spread",
+        "ks_pval": 3.7589742547732275e-84,
+        "ks_stat": 0.960519740129935,
+        "mean_shift": 0.27176242380330784
+      },
+      {
+        "feature": "alpha_breadth",
+        "ks_pval": 5.886508749796866e-60,
+        "ks_stat": 0.8935532233883059,
+        "mean_shift": -0.19949047866911163
+      },
+      {
+        "feature": "alpha_tech_relative",
+        "ks_pval": 6.15155827934251e-55,
+        "ks_stat": 0.8708145927036481,
+        "mean_shift": 0.3005137302275416
+      }
+    ],
+    "n_drifted_5pct": 10,
+    "n_features_tested": 14,
+    "n_severely_drifted_1pct": 9
+  },
+  "generated_at": "2026-12-29T03:37:21.354744+00:00",
   "health_reasons": [
     "AUC t-stat=0.17 < 2.0 WARN THRESHOLD",
-    "ECE=0.1060 > 0.08 WARN"
+    "ECE=0.1060 > 0.08 WARN",
+    "Feature drift: 9 features severely drifted: ['alpha_credit_spread', 'alpha_breadth', 'alpha_tech_relative']"
   ],
   "health_status": "WARN",
   "legacy_predictions": 40,
@@ -126,8 +152,8 @@
   "protocol_version": "causal-integrity-v4",
   "schema_mode_col": "deployment_mode",
   "status": "IMMATURE",
-  "total_predictions": 102,
-  "total_predictions_all_cohorts": 102,
+  "total_predictions": 103,
+  "total_predictions_all_cohorts": 103,
   "voo_mae_live": 6.461692011515617,
   "voo_rmse_live": 9.316805984665027
 }
