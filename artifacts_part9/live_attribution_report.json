@@ -6,32 +6,32 @@
     "ece": 0.10102847042903669
   },
   "classification_stats_backtest": {
-    "accuracy": 0.4985754985754986,
+    "accuracy": 0.4988610478359909,
     "accuracy_null": "class-balanced label permutation",
-    "auc": 0.5202508560072152,
-    "balanced_accuracy": 0.5265212585101883,
+    "auc": 0.5069797397128347,
+    "balanced_accuracy": 0.5194637135285919,
     "better_than_null_acc_1pct": false,
-    "better_than_null_acc_5pct": true,
+    "better_than_null_acc_5pct": false,
     "better_than_null_auc_1pct": false,
     "better_than_null_auc_5pct": false,
-    "brier": 0.1626284243807514,
-    "brier_null": 0.1631365634190259,
-    "brier_skill_score": 0.003114808399254154,
+    "brier": 0.16356249284392624,
+    "brier_null": 0.1630663047035654,
+    "brier_skill_score": -0.0030428606385517476,
     "inference_eligible": true,
     "inference_status": "eligible",
-    "matthews_corrcoef": 0.04287827716243328,
+    "matthews_corrcoef": 0.0314326243435867,
     "minimum_class_count": 5,
-    "n": 1755,
-    "n_negative": 1396,
+    "n": 1756,
+    "n_negative": 1397,
     "n_positive": 359,
-    "p_value_accuracy": 0.041979010494752625,
-    "p_value_accuracy_better": 0.041979010494752625,
-    "p_value_accuracy_worse": 0.9660169915042479,
-    "p_value_auc_better": 0.11744127936031984,
-    "p_value_auc_worse": 0.8830584707646177,
+    "p_value_accuracy": 0.10644677661169415,
+    "p_value_accuracy_better": 0.10644677661169415,
+    "p_value_accuracy_worse": 0.9150424787606197,
+    "p_value_auc_better": 0.33933033483258374,
+    "p_value_auc_worse": 0.6611694152923538,
     "permutation_count": 2000,
-    "t_stat_accuracy": 1.7423922443366036,
-    "t_stat_auc": 1.179532272559451,
+    "t_stat_accuracy": 1.3612533982612673,
+    "t_stat_auc": 0.4120464794292797,
     "worse_than_null_acc_1pct": false,
     "worse_than_null_acc_5pct": false,
     "worse_than_null_auc_1pct": false,
@@ -51,7 +51,7 @@
     "brier": 0.22089453160007427,
     "brier_null": 0.22211892914132153,
     "brier_skill_score": 0.005512351628154222,
-    "estimated_annual_edge_bps": -0.7961501771110355,
+    "estimated_annual_edge_bps": -1.6061245224300162,
     "estimated_annual_edge_source": "part2_active_ret_net_mean",
     "inference_eligible": true,
     "inference_status": "eligible",
@@ -111,13 +111,39 @@
     "worse_than_null_auc_1pct": false,
     "worse_than_null_auc_5pct": false
   },
-  "current_cohort_eligible_predictions": 63,
-  "current_cohort_predictions": 63,
+  "current_cohort_eligible_predictions": 64,
+  "current_cohort_predictions": 64,
   "evidence_cohort": "causal-integrity-v4",
-  "generated_at": "2026-12-30T03:28:55.247969+00:00",
+  "feature_drift": {
+    "most_drifted": [
+      {
+        "feature": "alpha_credit_spread",
+        "ks_pval": 5.167058965497267e-84,
+        "ks_stat": 0.960279790157382,
+        "mean_shift": 0.27139169554086073
+      },
+      {
+        "feature": "alpha_breadth",
+        "ks_pval": 6.655552273809225e-60,
+        "ks_stat": 0.8933300024981264,
+        "mean_shift": -0.1982408564498297
+      },
+      {
+        "feature": "alpha_tech_relative",
+        "ks_pval": 6.807133536220777e-55,
+        "ks_stat": 0.8705970522108419,
+        "mean_shift": 0.299573621198179
+      }
+    ],
+    "n_drifted_5pct": 10,
+    "n_features_tested": 14,
+    "n_severely_drifted_1pct": 8
+  },
+  "generated_at": "2026-12-30T04:13:43.693789+00:00",
   "health_reasons": [
     "AUC t-stat=0.03 < 2.0 WARN THRESHOLD",
-    "ECE=0.1010 > 0.08 WARN"
+    "ECE=0.1010 > 0.08 WARN",
+    "Feature drift: 8 features severely drifted: ['alpha_credit_spread', 'alpha_breadth', 'alpha_tech_relative']"
   ],
   "health_status": "WARN",
   "legacy_predictions": 40,
@@ -126,8 +152,8 @@
   "protocol_version": "causal-integrity-v4",
   "schema_mode_col": "deployment_mode",
   "status": "IMMATURE",
-  "total_predictions": 103,
-  "total_predictions_all_cohorts": 103,
+  "total_predictions": 104,
+  "total_predictions_all_cohorts": 104,
   "voo_mae_live": 6.4063307876170885,
   "voo_rmse_live": 9.250158695927196
 }
