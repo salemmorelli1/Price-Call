@@ -101,4 +101,5 @@ built_at,total_estimated_cost_dollars,total_estimated_cost_bps,annual_tc_drag_bp
 2026-12-24T01:17:31.911899+00:00,0.0,0.0,,2026-12-23,0.6,0.4,causal-integrity-v4,True,2026-12-23,51476268442.0,1.0,1377dff9b5a21d4f2a8c0f8e0baa61a17aab6c1f,v1_fusion_allocations
 2026-12-25T01:04:08.470279+00:00,0.0,0.0,,2026-12-24,0.6,0.4,causal-integrity-v4,True,2026-12-24,51696177091.0,1.0,6b76a58b9e77ea818c2e4eb2f4fc5db14f749ea5,v1_fusion_allocations
 2026-12-29T03:37:06.833946+00:00,0.0,0.0,,2026-12-28,0.6,0.4,causal-integrity-v4,True,2026-12-28,52439106745.0,1.0,507dffa17771dbb9a590ce649231aea4102223ea,v1_fusion_allocations
-2026-12-30T04:13:21.744818+00:00,0.0,0.0,,2026-12-29,0.6,0.4,causal-integrity-v4,True,2026-12-29,52672053397,1,7a20b89e91bc57d75428e2ceff4b24adda9fbbbe,v1_fusion_allocations
+2026-12-30T04:13:21.744818+00:00,0.0,0.0,,2026-12-29,0.6,0.4,causal-integrity-v4,True,2026-12-29,52672053397.0,1.0,7a20b89e91bc57d75428e2ceff4b24adda9fbbbe,v1_fusion_allocations
+2026-12-31T04:23:52.729884+00:00,0.0,0.0,,2026-12-30,0.6,0.4,causal-integrity-v4,True,2026-12-30,52896081865,1,d658f7eda91f991c71268e135778187496ef1a17,v1_fusion_allocations
