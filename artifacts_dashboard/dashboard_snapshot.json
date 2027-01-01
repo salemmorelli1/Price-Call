@@ -2,9 +2,9 @@
   "alpha_reason": "fail_closed_live_veto",
   "alpha_state": "FLAT_VETOED",
   "bot_mode": "DRY_RUN",
-  "data_freshness_ok": false,
-  "decision_date": "2026-12-30T00:00:00",
-  "deployment_mode": "NO_ACTION_STALE",
+  "data_freshness_ok": true,
+  "decision_date": "2026-12-31T00:00:00",
+  "deployment_mode": "DEFENSE_ONLY",
   "evidence": {
     "cohort": "causal-integrity-v4",
     "eligible_realized": 60,
@@ -19,7 +19,7 @@
   },
   "execution_lineage_ok": true,
   "final_pass": false,
-  "freshness_expires_at_utc": "2026-12-31T21:20:00+00:00",
+  "freshness_expires_at_utc": "2027-01-04T21:20:00+00:00",
   "gate_checks": [
     {
       "id": "protocol_thresholds",
@@ -59,7 +59,7 @@
     },
     {
       "id": "historical_auc",
-      "observed": 0.5070793533141257,
+      "observed": 0.5086761136585822,
       "passed": true,
       "required": {
         "at_most": 1.0,
@@ -68,7 +68,7 @@
     },
     {
       "id": "historical_auc_p",
-      "observed": 0.340447,
+      "observed": 0.307088,
       "passed": false,
       "required": {
         "at_least": 0.0,
@@ -77,7 +77,7 @@
     },
     {
       "id": "historical_brier_skill",
-      "observed": -0.0029634325057674715,
+      "observed": -0.00268751815614765,
       "passed": false,
       "required": {
         "at_least": 0.005,
@@ -100,15 +100,15 @@
       "id": "publication_freshness",
       "observed": {
         "component_dates": {
-          "decision": "2026-12-30",
-          "execution": "2026-12-30",
-          "market_data": "2026-12-30",
-          "model_data": "2026-12-30",
-          "pipeline": "2026-12-30"
+          "decision": "2026-12-31",
+          "execution": "2026-12-31",
+          "market_data": "2026-12-31",
+          "model_data": "2026-12-31",
+          "pipeline": "2026-12-31"
         },
         "execution_lineage_ok": true
       },
-      "passed": false,
+      "passed": true,
       "required": {
         "every_component_session": "2026-12-31",
         "execution_lineage_ok": true
@@ -149,70 +149,71 @@
   "governance_final_pass": false,
   "governance_publish_mode": "FAIL_CLOSED_NEUTRAL",
   "latest_signal": {
-    "action_reason": "Part 8 does not authorize paper action (NO_ACTION_STALE_OR_UNCLEARED); Live AUC t-stat -0.11 < 2.00",
+    "action_reason": "Part 8 does not authorize paper action (NO_ACTION_STALE_OR_UNCLEARED); Live AUC t-stat -0.20 < 2.00",
     "base_rate": 0.199405,
-    "edge": 0.000287,
-    "p_tail": 0.199118,
-    "raw_validation_auc": 0.5405,
-    "signal_count": 120,
+    "edge": -0.003977,
+    "p_tail": 0.203382,
+    "raw_validation_auc": 0.5413,
+    "signal_count": 121,
     "target_voo": 0.6
   },
   "lineage": {
     "backfill_run_date": "2026-12-31",
-    "backfill_run_id": "53083970484",
-    "backfill_source_code_sha": "0b01abd04e8e9ed63158dbd51ed7e74991392c8d",
-    "execution_decision_date": "2026-12-30",
+    "backfill_run_id": "53084703438",
+    "backfill_source_code_sha": "40bf01d6ac858a05d5a19965861fb8cdfc2a2f15",
+    "execution_decision_date": "2026-12-31",
     "execution_lineage_failures": [],
     "execution_lineage_ok": true,
-    "execution_pipeline_run_date": "2026-12-30",
-    "execution_pipeline_run_id": "52896081865",
-    "execution_source_code_sha": "d658f7eda91f991c71268e135778187496ef1a17",
+    "execution_pipeline_run_date": "2026-12-31",
+    "execution_pipeline_run_id": "53084703438",
+    "execution_source_code_sha": "40bf01d6ac858a05d5a19965861fb8cdfc2a2f15",
     "expected_completed_market_session": "2026-12-31",
-    "latest_prediction_target_date": "2026-12-31",
-    "latest_signal_run_date": "2026-12-31",
-    "latest_signal_source_decision_date": "2026-12-30",
-    "market_data_asof": "2026-12-30",
-    "message": "The dashboard is serving the last successful production snapshot (market 2026-12-30, model 2026-12-30); the latest completed XNYS session is 2026-12-31. Backfill updates do not make the forecast current.",
-    "model_data_asof": "2026-12-30",
-    "pipeline_run_date": "2026-12-30",
-    "pipeline_run_id": "52896081865",
-    "pipeline_source_code_sha": "d658f7eda91f991c71268e135778187496ef1a17",
-    "prediction_tape_paused": true,
+    "latest_prediction_target_date": "2027-01-04",
+    "latest_signal_run_date": "2027-01-01",
+    "latest_signal_source_decision_date": "2026-12-31",
+    "market_data_asof": "2026-12-31",
+    "message": "The prediction tape and market-data lineage are current under the published gate.",
+    "model_data_asof": "2026-12-31",
+    "pipeline_run_date": "2026-12-31",
+    "pipeline_run_id": "53084703438",
+    "pipeline_source_code_sha": "40bf01d6ac858a05d5a19965861fb8cdfc2a2f15",
+    "prediction_tape_paused": false,
     "publication_component_ages": {
-      "decision": 1,
-      "execution": 1,
-      "market_data": 1,
-      "model_data": 1,
-      "pipeline": 1
+      "decision": 0,
+      "execution": 0,
+      "market_data": 0,
+      "model_data": 0,
+      "pipeline": 0
     },
     "publication_component_dates": {
-      "decision": "2026-12-30",
-      "execution": "2026-12-30",
-      "market_data": "2026-12-30",
-      "model_data": "2026-12-30",
-      "pipeline": "2026-12-30"
+      "decision": "2026-12-31",
+      "execution": "2026-12-31",
+      "market_data": "2026-12-31",
+      "model_data": "2026-12-31",
+      "pipeline": "2026-12-31"
     },
-    "publication_session_age": 1,
+    "publication_session_age": 0,
     "stale_tickers": {}
   },
   "live_health": "WARN",
   "live_health_reasons": [
     "AUC t-stat=-0.20 < 2.0 WARN THRESHOLD",
-    "ECE=0.0916 > 0.08 WARN"
+    "ECE=0.0916 > 0.08 WARN",
+    "Feature drift: 8 features severely drifted: ['alpha_credit_spread', 'alpha_breadth', 'alpha_tech_relative']"
   ],
   "macro_point_in_time_ok": true,
   "metrics": {
-    "backtest_auc": 0.5070793533141257,
-    "backtest_auc_p_value": 0.340447,
-    "backtest_auc_permutation_p_value": 0.3553223388305847,
-    "backtest_brier": 0.16347915398187207,
-    "backtest_brier_skill": -0.0029634325057674715,
+    "backtest_auc": 0.5086761136585822,
+    "backtest_auc_p_value": 0.307088,
+    "backtest_auc_permutation_p_value": 0.3098450774612694,
+    "backtest_brier": 0.16336389371932414,
+    "backtest_brier_skill": -0.00268751815614765,
     "balanced_accuracy": 0.4754004576659039,
     "live_auc": 0.48398169336384433,
     "live_brier": 0.21540418792671895,
     "live_brier_null": 0.21650795467759754,
     "live_brier_skill": 0.005098042942636494,
-    "rolling_median_auc": 0.5579943420154131
+    "rolling_median_auc": 0.5575980392156863
   },
   "operator_validation": {
     "auc_p_value_max": 0.1,
@@ -225,14 +226,13 @@
       "governance publication has not cleared its gate (FAIL_CLOSED_NEUTRAL)",
       "one-sided AUC p-value is invalid or exceeds 0.10",
       "causal Brier skill is invalid or below 0.005",
-      "published production is 1 completed XNYS session(s) behind (expected 2026-12-31)",
       "prospective independent validation is pending",
       "fixed prospective cohort: 60/60 outcomes; thresholds_not_met"
     ],
     "status": "NOT_VALIDATED"
   },
   "prediction_interval": {
-    "empirical_coverage": 0.8929994308480365,
+    "empirical_coverage": 0.8959044368600683,
     "lower_quantile": 0.05,
     "nominal_coverage": 0.9,
     "object": "next-day VOO-minus-IEF return spread",
@@ -249,7 +249,7 @@
     "brier_skill_causal": 0.0035930440420346432,
     "brier_skill_min": 0.005,
     "cohort_issuance_sha256": "77a7bfc80263d2f08bb411f3bea1fe46a79e2c196484e4e451e5929767476031",
-    "eligible_issued": 65,
+    "eligible_issued": 66,
     "eligible_realized": 65,
     "independent_validation_ok": false,
     "inference_eligible": true,
@@ -269,7 +269,7 @@
     "status": "thresholds_not_met"
   },
   "protocol_version": "causal-integrity-v4",
-  "publication_freshness_ok": false,
+  "publication_freshness_ok": true,
   "publish_mode": "FAIL_CLOSED_NEUTRAL",
   "regime": "risk_on",
   "source_data_freshness_ok": true,
